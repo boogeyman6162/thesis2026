@@ -1,0 +1,8 @@
+TEST main split 2026
+                                                               rec  allrec     fpr     acc     cov    sens
+PROPOSED: learned scheduler + history+physics detector      0.8050  0.7602  0.0106  0.9815  0.5418  2.0769
+simple rule B+refresh20, same detector                      0.7647  0.7222  0.0102  0.9806  0.2663  2.0412
+random Control, same detector                               0.6409  0.6053  0.0109  0.9758  0.3034  2.3317
+Fixed C, same detector                                      0.6068  0.5731  0.0101  0.9755  0.4334  2.0000
+proposed without physics features                           0.6625  0.6287  0.0107  0.9768  0.5944  2.1029
+Lebbie-style: random Control, history detector, no physics  0.5449  0.5146  0.0101  0.9735  0.3034  2.3317
