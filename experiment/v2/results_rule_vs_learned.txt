@@ -1,0 +1,40 @@
+TEST date simple rule
+           rec  allrec     fpr     acc    sens     min     max
+target                                                        
+0.0025  0.7009  0.6620  0.0023  0.9860  2.0412  0.6780  0.7307
+0.0050  0.7895  0.7456  0.0047  0.9867  2.0412  0.7802  0.7957
+0.0100  0.8316  0.7860  0.0096  0.9833  2.0412  0.8173  0.8390
+0.0200  0.8638  0.8181  0.0200  0.9744  2.0412  0.8545  0.8731
+d  Heat Dissipation Failure  Overstrain Failure  Power Failure  Random Failures  Tool Wear Failure
+a                     0.943               0.947          0.913            0.011              0.133
+b                     0.956               0.978          0.949            0.042              0.210
+TEST date learned
+           rec  allrec     fpr     acc    sens     min     max
+target                                                        
+0.0025  0.6972  0.6585  0.0022  0.9861  2.0565  0.6842  0.7152
+0.0050  0.7728  0.7298  0.0046  0.9862  2.0565  0.7492  0.7926
+0.0100  0.8217  0.7766  0.0095  0.9831  2.0565  0.7926  0.8359
+0.0200  0.8533  0.8082  0.0198  0.9743  2.0565  0.8297  0.8669
+d  Heat Dissipation Failure  Overstrain Failure  Power Failure  Random Failures  Tool Wear Failure
+a                     0.941               0.924          0.915            0.011              0.110
+b                     0.947               0.961          0.941            0.042              0.205
+TEST udi simple rule
+           rec  allrec     fpr     acc    sens     min     max
+target                                                        
+0.0025  0.7276  0.6875  0.0024  0.9868  2.0412  0.7147  0.7454
+0.0050  0.8055  0.7617  0.0045  0.9873  2.0412  0.7914  0.8221
+0.0100  0.8411  0.7954  0.0094  0.9838  2.0412  0.8313  0.8528
+0.0200  0.8699  0.8249  0.0208  0.9738  2.0412  0.8650  0.8773
+d  Heat Dissipation Failure  Overstrain Failure  Power Failure  Random Failures  Tool Wear Failure
+a                     0.947               0.959          0.920            0.011              0.148
+b                     0.962               0.978          0.948            0.053              0.238
+TEST udi learned
+           rec  allrec     fpr     acc    sens     min     max
+target                                                        
+0.0025  0.7448  0.7038  0.0024  0.9873  2.0604  0.7239  0.7607
+0.0050  0.7988  0.7554  0.0047  0.9869  2.0604  0.7822  0.8221
+0.0100  0.8307  0.7855  0.0094  0.9835  2.0604  0.8098  0.8436
+0.0200  0.8607  0.8162  0.0204  0.9739  2.0604  0.8497  0.8712
+d  Heat Dissipation Failure  Overstrain Failure  Power Failure  Random Failures  Tool Wear Failure
+a                     0.942               0.949          0.908            0.011              0.129
+b                     0.945               0.976          0.940            0.053              0.229
