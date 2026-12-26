@@ -1,0 +1,59 @@
+TEST date
+                                         recall  all_fail   FPR  accuracy  precision     AP  sensors      A       C   Heat   Power  Overstrain   Tool
+lim  v                                                                                                                                               
+0.25 PROPOSED look-ahead scheduler        78.14     73.80  0.22     98.88      92.23  83.94     2.06   6.44    7.54  87.43   87.44       94.08   0.48
+0.50 PROPOSED look-ahead scheduler        82.54     77.95  0.44     98.81      86.46  83.94     2.06   6.44    7.54  97.33   87.95       95.51   5.24
+1.00 PROPOSED look-ahead scheduler        85.26     80.53  0.91     98.45      76.05  83.94     2.06   6.44    7.54  99.43   91.03       96.53  12.86
+2.00 PROPOSED look-ahead scheduler        87.31     82.51  1.90     97.56      60.85  83.94     2.06   6.44    7.54  99.62   92.05       97.14  24.76
+0.25 fixed: B, with A every 21            78.53     74.16  0.26     98.85      91.10  82.24     2.05   4.75    0.00  87.47   96.41       88.16   0.48
+0.50 fixed: B, with A every 21            80.92     76.42  0.47     98.73      85.46  82.24     2.05   4.75    0.00  89.45   98.00       90.16   6.29
+1.00 fixed: B, with A every 21            83.26     78.63  0.89     98.40      75.99  82.24     2.05   4.75    0.00  90.44   98.21       93.14  14.48
+2.00 fixed: B, with A every 21            85.54     80.94  1.92     97.49      60.24  82.24     2.05   4.75    0.00  90.82   98.21       95.47  25.62
+0.25 random Control                       54.26     51.25  0.23     98.09      88.91  68.87     2.34  33.52   33.51  65.21   43.85       72.52   3.65
+0.50 random Control                       58.35     55.11  0.45     98.01      81.42  68.87     2.34  33.52   33.51  71.24   47.09       75.78   6.35
+1.00 random Control                       63.47     59.94  0.91     97.74      70.37  68.87     2.34  33.52   33.51  78.98   50.26       79.86  10.95
+2.00 random Control                       70.05     66.16  1.85     97.04      56.15  68.87     2.34  33.52   33.51  88.57   53.25       86.19  17.30
+0.25 always B                             74.92     70.76  0.25     98.75      91.18  80.62     2.00   0.00    0.00  69.71  100.00       92.65   0.00
+0.50 always B                             80.56     76.08  0.47     98.72      85.32  80.62     2.00   0.00    0.00  82.29  100.00       94.49   7.62
+1.00 always B                             82.48     77.89  0.85     98.41      76.60  80.62     2.00   0.00    0.00  83.24  100.00       96.33  15.71
+2.00 always B                             84.46     79.82  1.96     97.40      59.31  80.62     2.00   0.00    0.00  85.33  100.00       96.94  24.29
+0.25 always C                             33.25     31.40  0.20     97.43      85.00  51.77     2.00   0.00  100.00   6.48    1.03      100.00   4.29
+0.50 always C                             35.79     33.80  0.41     97.32      74.95  51.77     2.00   0.00  100.00  12.19    2.56      100.00   6.67
+1.00 always C                             40.19     37.95  0.82     97.06      62.44  51.77     2.00   0.00  100.00  23.24    3.85      100.00  10.48
+2.00 always C                             47.37     44.74  1.77     96.38      47.57  51.77     2.00   0.00  100.00  42.10    6.92      100.00  12.86
+0.25 ALL five sensors (upper reference)   86.93     82.11  0.23     99.16      92.68  88.03     5.00   0.00    0.00  98.67  100.00      100.00   2.86
+0.50 ALL five sensors (upper reference)   87.68     82.81  0.42     99.00      87.53  88.03     5.00   0.00    0.00  99.43  100.00      100.00   6.67
+1.00 ALL five sensors (upper reference)   88.42     83.51  0.85     98.61      77.98  88.03     5.00   0.00    0.00  99.43  100.00      100.00  12.38
+2.00 ALL five sensors (upper reference)   89.72     84.91  1.87     97.67      61.98  88.03     5.00   0.00    0.00  99.62  100.00      100.00  21.90
+0.25 PROPOSED, no physics features        53.75     50.76  0.20     98.10      90.29  75.86     2.08   7.91   19.65  47.43   63.85       75.51   0.00
+0.50 PROPOSED, no physics features        66.56     62.87  0.47     98.27      83.02  75.86     2.08   7.91   19.65  70.48   73.08       85.51   0.48
+1.00 PROPOSED, no physics features        75.29     71.11  0.96     98.07      72.88  75.86     2.08   7.91   19.65  83.05   79.49       93.47   5.71
+2.00 PROPOSED, no physics features        80.25     75.85  1.96     97.27      58.36  75.86     2.08   7.91   19.65  88.95   84.10       96.94  12.38
+0.25 random Control, no physics           48.73     46.02  0.27     97.87      86.02  66.62     2.34  33.52   33.51  49.08   58.72       60.75   1.27
+0.50 random Control, no physics           55.31     52.24  0.47     97.89      79.82  66.62     2.34  33.52   33.51  56.83   62.14       69.73   5.24
+1.00 random Control, no physics           61.63     58.27  0.96     97.62      68.45  66.62     2.34  33.52   33.51  64.89   65.64       77.55   8.89
+2.00 random Control, no physics           68.21     64.56  1.94     96.90      54.40  66.62     2.34  33.52   33.51  73.21   68.80       84.97  15.56
+0.25 original thesis method               39.01     36.84  0.27     97.55      82.93  59.20     2.23  22.72   15.34  43.81   46.41       44.69   0.00
+0.50 original thesis method               48.79     46.08  0.52     97.64      76.39  59.20     2.23  22.72   15.34  60.19   55.90       51.84   0.00
+1.00 original thesis method               55.98     52.92  0.98     97.43      66.04  59.20     2.23  22.72   15.34  69.52   63.33       58.78   1.90
+2.00 original thesis method               64.40     61.17  2.07     96.66      51.46  59.20     2.23  22.72   15.34  79.81   71.54       66.33   8.10
+                                     min   max
+v                                             
+ALL five sensors (upper reference)  87.9  88.9
+PROPOSED look-ahead scheduler       83.9  86.4
+PROPOSED, no physics features       74.0  77.7
+always B                            82.0  83.0
+always C                            39.0  41.8
+fixed: B, with A every 21           82.5  84.0
+original thesis method              54.2  58.8
+random Control                      63.0  64.2
+random Control, no physics          60.7  62.5
+recall@1% 95% CI over machines: 85.3 [80.6, 89.1]
+proposed minus fixed: B, with A every 21               +2.0 [-1.1, 5.4]
+proposed minus random Control                         +21.8 [18.0, 25.7]
+proposed minus always B                                +2.8 [-2.5, 9.2]
+proposed minus always C                               +45.1 [37.0, 52.2]
+proposed minus ALL five sensors (upper reference)      -3.2 [-5.4, -1.4]
+proposed minus PROPOSED, no physics features          +10.0 [5.9, 14.8]
+proposed minus random Control, no physics             +23.6 [19.7, 27.4]
+proposed minus original thesis method                 +29.3 [24.0, 34.9]

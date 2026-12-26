@@ -1,0 +1,6 @@
+"Training matrices of one fold (Date order). usage: outdir"
+from method import *; import sys
+o=sys.argv[1]; D=prep('date'); u=D.d.UDI.values; tr=next(tv for tv,te in StratifiedGroupKFold(5,shuffle=True,random_state=71).split(D.X,D.y,D.g) if 50 in D.g[tv]); n=len(tr); d,ix=det_matrix(D,tr)
+c=pd.DataFrame({'UDI(info)':u[ix],'System(info)':D.g[ix],'Date(info)':D.d.Date.values[ix],'View(info)':np.repeat(['A','B','C','All sensors'],n),'Speed':d['speed'],'Wear':d['wear'],'Type_L':d['L'],'Type_M':d['M'],'Type_H':d['H'],'Temp_diff':d['dT'],'Power':d['power'],'Torque_x_Wear':d['strain'],'TARGET_failure':D.det[ix],'TARGET_failure_type':np.where(D.det[ix]==1,D.dg[ix],'-')}).round(2); c.to_csv(o+'/FINAL_detector_matrix.csv',index=False)
+X,gA,gC=sch_matrix(D,tr); s=pd.DataFrame(X,columns=['Temp_diff_last','Temp_age','Wear','Wear_age','Type_L','Type_M','Type_H']).round(2); s['TARGET_gain_A']=gA.round(3); s['TARGET_gain_C']=gC.round(3); s.to_csv(o+'/FINAL_scheduler_matrix.csv',index=False)
+pd.set_option('display.width',250,'display.max_columns',30); print(n,len(set(D.g[tr])),c.shape,c.TARGET_failure.sum(),s.shape,(gA.round(3)!=0).sum()); print(c[c['UDI(info)'].isin([4211,4212])].to_string()); print(s[(s.TARGET_gain_A.abs()>.2)|(s.TARGET_gain_C.abs()>.2)].iloc[[0,1,40,80,200,300]].to_string()); print(s.iloc[:3].to_string())
