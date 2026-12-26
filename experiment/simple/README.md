@@ -7,3 +7,8 @@ Same model with all 5 sensors: 87.4%. Always B only: 80.7%. Random 10% follow-up
 Raw columns instead of physics columns: 73.8%. Assumes extra sensors can be read in the same inspection.
 
 `simple.py` method + screening (81,82), `tune_xgb.py`, `confirm.py` final test, `rep.py`/`boot.py` tables, `export_and_check.py`.
+
+## Even simpler and now recommended: 4 columns (speed, temperature difference, power, torque x wear)
+`simplify_more.py` (splits 81-83) chose it; `final4.py` checked it once on splits 111-115 (Date, 1% limit): recall 86.8%
+(95% CI 82.2-90.5), accuracy 98.44%, false alarms 0.98%, 2.30 sensors; all 5 sensors 87.2%; UDI order 86.8%.
+At the 0.5% limit 4 columns lose recall (80.8%); there 5 columns (plus Type) keep 84.0%. Tables: results_final4_*.txt.
