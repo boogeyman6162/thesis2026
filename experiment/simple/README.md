@@ -1,0 +1,9 @@
+# Simplest design: ONE XGBoost, 6 columns, two-step inspection (recommended)
+
+Step 1 measures speed and torque (Control B). If the model score is in the top 10% (cut learned on training machines),
+step 2 measures the other sensors (Controls A and C) in the same inspection. Missing values stay NaN.
+Date order, unused splits 101-105, 1% limit: recall 86.5% (95% CI 81.8-90.2), accuracy 98.47%, false alarms 0.93%, 2.30 sensors.
+Same model with all 5 sensors: 87.4%. Always B only: 80.7%. Random 10% follow-up: 84.0%. Next-Control scheduler (XGBoost): 81.6%.
+Raw columns instead of physics columns: 73.8%. Assumes extra sensors can be read in the same inspection.
+
+`simple.py` method + screening (81,82), `tune_xgb.py`, `confirm.py` final test, `rep.py`/`boot.py` tables, `export_and_check.py`.
