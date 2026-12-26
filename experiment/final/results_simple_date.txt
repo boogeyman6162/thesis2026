@@ -1,0 +1,25 @@
+TEST date
+                                               recall   FPR    acc   prec     AP  sensors      B    min    max   std
+lim v                                                                                                               
+0.5 PROPOSED look-ahead scheduler               82.54  0.44  98.81  86.46  83.94     2.06  86.03  82.04  83.59  0.64
+1.0 PROPOSED look-ahead scheduler               85.26  0.91  98.45  76.05  83.94     2.06  86.03  83.90  86.38  1.02
+2.0 PROPOSED look-ahead scheduler               87.31  1.90  97.56  60.85  83.94     2.06  86.03  86.38  87.93  0.73
+0.5 FINAL but one random forest (8/7 columns)   82.66  0.44  98.82  86.48  82.96     2.08  85.47  80.80  83.59  1.09
+1.0 FINAL but one random forest (8/7 columns)   84.71  0.82  98.52  77.90  82.96     2.08  85.47  82.97  86.07  1.19
+2.0 FINAL but one random forest (8/7 columns)   86.50  1.78  97.65  62.19  82.96     2.08  85.47  85.76  87.62  0.89
+0.5 EARLIER 10/13 columns (big)                 78.20  0.51  98.60  83.82  80.74     2.06  88.72  75.23  79.57  1.76
+1.0 EARLIER 10/13 columns (big)                 82.85  0.98  98.31  74.26  80.74     2.06  88.72  80.50  84.21  1.48
+2.0 EARLIER 10/13 columns (big)                 85.20  1.98  97.41  59.32  80.74     2.06  88.72  84.21  85.76  0.60
+0.5 EARLIER 8/11 columns (small)                76.47  0.43  98.63  85.86  80.59     2.06  91.08  74.92  78.95  1.53
+1.0 EARLIER 8/11 columns (small)                81.42  0.90  98.33  75.42  80.59     2.06  91.08  79.88  82.97  1.28
+2.0 EARLIER 8/11 columns (small)                83.96  1.94  97.42  59.60  80.59     2.06  91.08  82.35  85.76  1.28
+0.5 original thesis method                      48.79  0.52  97.64  76.39  59.20     2.23  61.94  46.44  52.63  2.54
+1.0 original thesis method                      55.98  0.98  97.43  66.04  59.20     2.23  61.94  54.18  58.82  1.74
+2.0 original thesis method                      64.40  2.07  96.66  51.46  59.20     2.23  61.94  62.85  66.87  1.59
+PROPOSED look-ahead scheduler                CI [80.6, 89.1]  final minus this +0.0 [0.0, 0.0]
+FINAL but one random forest (8/7 columns)    CI [79.9, 88.6]  final minus this +0.6 [-0.7, 1.9]
+EARLIER 10/13 columns (big)                  CI [77.7, 86.9]  final minus this +2.4 [-0.1, 5.1]
+EARLIER 8/11 columns (small)                 CI [75.8, 86.1]  final minus this +3.8 [0.1, 8.2]
+original thesis method                       CI [49.3, 62.0]  final minus this +29.3 [24.0, 34.9]
+EARLIER 10/13 columns (big) detector (127680, 10) scheduler (94608, 13)
+EARLIER 10/13 columns (big) detector (130000, 10) scheduler (96336, 13)
