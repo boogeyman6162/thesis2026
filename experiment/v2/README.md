@@ -11,3 +11,8 @@ The simple rule matches or slightly beats the learned scheduler. Physics feature
 (the schedule's own view + the full view) and 8 columns (speed, wear, L, M, H, dT, power, torque x wear) match the
 16-example, 10-column matrix within about 1.4 points. No added column gave a reliable gain.
 The two-example matrix contains no Control C view, so it suits only the simple rule, not the learned scheduler.
+
+## Final choice (`decide.py`, `export_final.py`)
+Date order, learned scheduler, small matrices: detector 4 examples per inspection x 8 features, scheduler 3 x 11.
+Rule fixed before the run: smallest design within 1 point of the big one at the 1% limit in Date order (81.7% vs 82.4%).
+The simple rule is slightly better than the learned scheduler (83.2%); report both. Without physics features: about 70%.
