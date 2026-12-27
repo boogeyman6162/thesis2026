@@ -12,3 +12,7 @@ Raw columns instead of physics columns: 73.8%. Assumes extra sensors can be read
 `simplify_more.py` (splits 81-83) chose it; `final4.py` checked it once on splits 111-115 (Date, 1% limit): recall 86.8%
 (95% CI 82.2-90.5), accuracy 98.44%, false alarms 0.98%, 2.30 sensors; all 5 sensors 87.2%; UDI order 86.8%.
 At the 0.5% limit 4 columns lose recall (80.8%); there 5 columns (plus Type) keep 84.0%. Tables: results_final4_*.txt.
+
+## Slightly larger, still easy: 6 features = the 4 above + Type + Temp_age (inspections since temperatures were read)
+`more_features.py` (screened on 81-83, checked on 121-125; those splits were also used by `more_columns.py`). Date, 1%:
+recall 87.0% (95% CI 82.5-90.6), accuracy 98.45%, false alarms 0.96%, 2.26 sensors; UDI 86.9%. 0.5% limit: 83.8% (4 features: 80.6%).
