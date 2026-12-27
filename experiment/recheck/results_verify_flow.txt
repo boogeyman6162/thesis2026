@@ -1,0 +1,11 @@
+rows 49400 folds 25 alarm limit above suspicion limit in every fold: True
+Failure said with only 2 sensors: 0 | step-1 score above alarm limit but step 2 skipped: 0
+       stop2  stop2_pct  truly_normal  missed_at_step1  pct_right  step2  alarm  caught  missed_at_step2  wrong  recall  accuracy  sensors
+seed                                                                                                                                      
+121   9008.0      91.17        8969.0             39.0      99.57  872.0  384.0   285.0              9.0   99.0   85.59     98.51     2.26
+122   9013.0      91.22        8971.0             42.0      99.53  867.0  361.0   283.0              8.0   78.0   84.98     98.70     2.26
+123   8993.0      91.02        8946.0             47.0      99.48  887.0  353.0   278.0              8.0   75.0   83.48     98.68     2.27
+124   9024.0      91.34        8979.0             45.0      99.50  856.0  370.0   278.0             10.0   92.0   83.48     98.51     2.26
+125   8980.0      90.89        8943.0             37.0      99.59  900.0  375.0   283.0             13.0   92.0   84.98     98.56     2.27
+mean  9003.6      91.13        8961.6             42.0      99.53  876.4  368.6   281.4              9.6   87.2   84.50     98.60     2.27
+failures missed at step 1, mean per repeat: tool wear 31.2 heat 1.8 power 0.0 overstrain 0.0 no cause listed 9.0
