@@ -1,0 +1,4 @@
+limit .005
+recall CI [78.9 87.7] without Tool Wear: 96.3
+limit .01
+recall CI [82.5 90.6] without Tool Wear: 99.3
