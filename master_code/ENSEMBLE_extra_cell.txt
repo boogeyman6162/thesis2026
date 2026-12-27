@@ -1,0 +1,32 @@
+######################################################################
+# EXTRA CELL: Voting ensemble (paste after STEP 12 and run)
+# Only the model changes. The two steps, features and tests stay the same.
+# To go back to XGBoost alone, run STEP 5 again.
+######################################################################
+from sklearn.ensemble import RandomForestClassifier, ExtraTreesClassifier
+from sklearn.impute import SimpleImputer
+from sklearn.pipeline import make_pipeline
+
+def train_model(rows, first):
+    views = [ALL] if first == ALL else [first, ALL]
+    X = np.vstack([make_features(rows, v, TRAIN_LAST[rows]) for v in views])
+    y = np.tile(target[rows], len(views))
+
+    # 3 different models
+    xgb = XGBClassifier(n_estimators=100, max_depth=4, learning_rate=0.05, min_child_weight=2,
+                        subsample=0.8, colsample_bytree=0.8, n_jobs=1, random_state=1)
+    rf = RandomForestClassifier(n_estimators=150, min_samples_leaf=2, n_jobs=1, random_state=1)
+    et = ExtraTreesClassifier(n_estimators=150, min_samples_leaf=2, n_jobs=1, random_state=1)
+
+    # RF and Extra Trees get the few blank old temperatures filled (first inspections only)
+    rf = make_pipeline(SimpleImputer(strategy="median"), rf)
+    et = make_pipeline(SimpleImputer(strategy="median"), et)
+
+    return [m.fit(X, y) for m in (xgb, rf, et)]                 # each model learns separately
+
+def risk_score(models, X):
+    risks = [m.predict_proba(X)[:, 1] for m in models]          # each model gives its own risk
+    return np.mean(risks, axis=0)                               # final risk = the average
+
+run_experiment("Voting: XGB + RF + Extra Trees (B first)", B)
+pd.DataFrame(ANSWERS).T.round(2)
