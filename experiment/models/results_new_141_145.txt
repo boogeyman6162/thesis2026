@@ -1,0 +1,6 @@
+                                mean_recall     AP  sensors  rec0.5   rec1    acc   FPR   prec  caught  wrong   rec2 rec1 minus XGBoost
+model                                                                                                                                  
+Extra Trees (all features)            85.13  87.49     2.21   84.38  85.11  98.60  0.93  76.17   283.4   88.8  85.89   +0.7 [-0.3, 1.8]
+Voting: XGB + RF + Extra Trees        85.09  87.06     2.20   84.44  85.17  98.60  0.93  76.08   283.6   89.2  85.65    +0.7 [0.2, 1.4]
+Voting: all 6 trees models            85.03  87.29     2.22   84.14  85.17  98.62  0.92  76.45   283.6   87.4  85.77    +0.7 [0.2, 1.3]
+XGBoost                               83.78  85.02     2.27   81.92  84.44  98.55  0.96  75.49   281.2   91.4  84.98    +0.0 [0.0, 0.0]
