@@ -20,3 +20,5 @@ recall 87.0% (95% CI 82.5-90.6), accuracy 98.45%, false alarms 0.96%, 2.26 senso
 ## FINAL CHOICE: 5 features (Speed, Temp_diff, Power, Torque_x_Wear, Type)
 Temp_age was dropped: +0.4 recall at the 1% limit but -0.2 at 0.5% and -0.3 at 2%, and it is hard to justify.
 Date order, splits 121-125, 1% limit: recall 86.6%, accuracy 98.46%, false alarms 0.94%, 2.29 sensors (results_6_features_date.txt).
+
+**Superseded:** the thesis author chose the 6-feature design; see `../recheck/README.md`.

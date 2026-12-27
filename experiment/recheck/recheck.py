@@ -1,9 +1,9 @@
-"""Final recheck of the 5-feature two-step design with every baseline in ONE harness.
-Uses the functions of master_code/master_5_features.py (sections 1-7). Label for scoring: AI4I 2020 'Machine failure'.
-usage: python recheck.py SEED GROUP(main|models|leak) OUT.pkl"""
-import sys,os,pickle; seed,grp,out=int(sys.argv[1]),sys.argv[2],sys.argv[3]
+"""Final recheck of the 5- or 6-feature two-step design with every baseline in ONE harness.
+Uses the functions of master_code/master_{5,6}_features.py (sections 1-7). Label for scoring: AI4I 2020 'Machine failure'.
+usage: python recheck.py SEED GROUP(main|models|leak) OUT.pkl [5|6]"""
+import sys,os,pickle; seed,grp,out=int(sys.argv[1]),sys.argv[2],sys.argv[3]; NF=sys.argv[4] if len(sys.argv)>4 else '5'
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..')
-src=open(R+'/master_code/master_5_features.py').read().split('# 8. TEST ON UNSEEN MACHINES')[0].replace('FOLDER = "."','FOLDER = %r'%R); exec(src)
+src=open(R+'/master_code/master_%s_features.py'%NF).read().split('# 8. TEST ON UNSEEN MACHINES')[0].replace('FOLDER = "."','FOLDER = %r'%R); exec(src)
 from sklearn.ensemble import RandomForestClassifier,HistGradientBoostingClassifier
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.linear_model import LogisticRegression
@@ -21,7 +21,7 @@ def score_of(m,X):
 def ctl_features(rows,c,last):               # c: 0=A(air,process,speed) 1=B(speed,torque) 2=C(torque,wear)
     known,l=last>=0,np.maximum(last,0); old=np.where(known,process[l]-air[l],np.nan)
     dT=np.where(c==0,process[rows]-air[rows],old); sp=np.where(c==2,np.nan,speed[rows]); tq=np.where(c==0,np.nan,torque[rows]); w=np.where(c==2,wear[rows],wear_counted[rows])
-    t={'Speed':sp,'Temp_diff':dT,'Power':tq*sp*2*np.pi/60,'Torque_x_Wear':tq*w,'Type':type_code[rows]}; return np.column_stack([t[f] for f in FEATURES])
+    t={'Speed':sp,'Temp_diff':dT,'Power':tq*sp*2*np.pi/60,'Torque_x_Wear':tq*w,'Type':type_code[rows],'Temp_age':np.where(c==0,0.,np.where(known,rows-l,np.nan))}; return np.column_stack([t[f] for f in FEATURES])
 def train(rows,mk,views='both'):
     L=TRAIN_LAST[rows]
     if views=='both': X=[make_features(rows,False,L),make_features(rows,True,L)]

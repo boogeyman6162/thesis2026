@@ -7,3 +7,9 @@
 **Must be disclosed:** the published AI4I label rules, applied without learning, reach recall 84.38%, accuracy 99.47% and no false alarms with 2.23 sensors
 (two-step rule version, hand-set margins). That is the ceiling for cause-based failures in this synthetic dataset. The model learns the limits from data;
 it does not beat a user who already knows the rules.
+
+## FINAL CHOICE by the thesis author: 6 features (Speed, Temp_diff, Power, Torque_x_Wear, Type, Temp_age)
+`recheck.py SEED main|models|leak OUT.pkl 6`; table in `results_recheck_6_features.txt`. 1% limit, AI4I 2020 failure label:
+recall 84.50% (95% CI 79.5-88.5), accuracy 98.60%, false alarms 0.91%, precision 76.39%, 281.4 of 333 caught, 87.2 wrong alarms, 2.27 sensors.
+All 5 sensors always: recall 84.86%, accuracy 98.58%. Published baseline (Matzka 2020, 5 sensors): recall 86.7%, accuracy 98.34%.
+Leak test repeated with 6 features: 0 of 1,834 and 0 of 890 scores changed.

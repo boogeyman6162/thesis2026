@@ -1,0 +1,52 @@
+=== splits 121-125, scikit-learn 1.6.1 / xgboost 3.5.0 (Colab setup)
+                                       sensors  recall    acc   FPR    prec  caught  wrong    Heat   Power    Over  ToolWear
+limit method                                                                                                                
+0.5   PROPOSED two-step XGBoost           2.27   81.92  98.93  0.48   85.73   272.8   45.4   97.71   98.21   94.90      1.43
+1.0   PROPOSED two-step XGBoost           2.27   84.50  98.60  0.91   76.39   281.4   87.2   98.29  100.00   99.80      5.71
+2.0   PROPOSED two-step XGBoost           2.27   84.98  97.61  1.95   60.30   283.0  186.4   98.29  100.00  100.00      9.05
+0.5   All 5 sensors always                5.00   81.80  98.90  0.50   84.99   272.4   48.2   97.14   97.69   95.71      0.95
+1.0   All 5 sensors always                5.00   84.86  98.58  0.94   75.96   282.6   89.6   99.81  100.00   99.59      5.24
+2.0   All 5 sensors always                5.00   85.59  97.76  1.81   62.25   285.0  173.2  100.00  100.00   99.80     10.00
+0.5   Only speed+torque (B)               2.00   74.47  98.67  0.49   84.19   248.0   46.6   82.10   94.87   89.59      0.00
+1.0   Only speed+torque (B)               2.00   79.22  98.36  0.98   73.90   263.8   93.2   86.29  100.00   95.31      4.29
+2.0   Only speed+torque (B)               2.00   81.68  97.55  1.89   60.09   272.0  180.8   89.71  100.00   97.96      9.05
+0.5   Random 10% follow-up                2.31   77.90  98.77  0.51   84.29   259.4   48.4   92.76   95.38   89.39      0.00
+1.0   Random 10% follow-up                2.31   81.98  98.46  0.97   74.74   273.0   92.4   94.67   99.74   95.71      4.76
+2.0   Random 10% follow-up                2.31   84.02  97.59  1.94   60.27   279.8  184.8   96.38  100.00   98.16     10.48
+0.5   Rotate A/B/C                        2.34   48.11  97.82  0.45   79.02   160.2   42.6   63.81   38.46   63.47      2.38
+1.0   Rotate A/B/C                        2.34   51.95  97.50  0.91   66.59   173.0   87.0   72.00   40.77   65.92      2.38
+2.0   Rotate A/B/C                        2.34   57.06  96.60  2.02   49.65   190.0  193.2   79.81   45.38   71.22      2.38
+0.5   Published rules, all 5 sensors      5.00   84.38  99.47  0.00  100.00   281.0    0.0  100.00  100.00  100.00      0.00
+1.0   Published rules, all 5 sensors      5.00   84.38  99.47  0.00  100.00   281.0    0.0  100.00  100.00  100.00      0.00
+2.0   Published rules, all 5 sensors      5.00   84.38  99.47  0.00  100.00   281.0    0.0  100.00  100.00  100.00      0.00
+0.5   Published rules, two-step           2.23   84.38  99.47  0.00  100.00   281.0    0.0  100.00  100.00  100.00      0.00
+1.0   Published rules, two-step           2.23   84.38  99.47  0.00  100.00   281.0    0.0  100.00  100.00  100.00      0.00
+2.0   Published rules, two-step           2.23   84.38  99.47  0.00  100.00   281.0    0.0  100.00  100.00  100.00      0.00
+0.5   Published rules, B only             2.00   69.97  98.83  0.17   93.57   233.0   16.0   60.95  100.00   92.86      0.00
+1.0   Published rules, B only             2.00   69.97  98.83  0.17   93.57   233.0   16.0   60.95  100.00   92.86      0.00
+2.0   Published rules, B only             2.00   69.97  98.83  0.17   93.57   233.0   16.0   60.95  100.00   92.86      0.00
+0.5   Two-step Random Forest              2.16   83.24  99.02  0.43   87.23   277.2   40.6   96.00  100.00   97.55      6.67
+1.0   Two-step Random Forest              2.16   83.84  98.56  0.92   76.00   279.2   88.2   96.19  100.00   97.55     10.48
+2.0   Two-step Random Forest              2.16   84.56  97.62  1.93   60.55   281.6  184.0   96.76  100.00   97.76     13.81
+0.5   Two-step Hist Gradient Boosting     2.31   81.08  98.89  0.49   85.20   270.0   47.0   98.67   91.54   96.12      1.90
+1.0   Two-step Hist Gradient Boosting     2.31   84.26  98.45  1.05   73.65   280.6  100.6   98.67   99.23   97.96      8.57
+2.0   Two-step Hist Gradient Boosting     2.31   86.49  97.39  2.23   57.49   288.0  213.2   98.67  100.00   99.39     21.43
+0.5   Two-step Decision Tree              2.19   77.90  98.76  0.51   86.41   259.4   48.6   85.71   98.46   91.84      6.19
+1.0   Two-step Decision Tree              2.19   78.20  98.44  0.86   77.74   260.4   82.0   85.71   98.46   91.84      8.57
+2.0   Two-step Decision Tree              2.19   78.26  98.30  1.00   75.48   260.6   95.8   85.71   98.46   91.84      9.05
+0.5   Two-step Logistic Regression        2.33   19.88  96.80  0.51   57.49    66.2   49.0    4.38   29.49   38.37      2.38
+1.0   Two-step Logistic Regression        2.33   28.05  96.58  1.03   48.79    93.4   98.0    8.95   38.72   53.06      4.29
+2.0   Two-step Logistic Regression        2.33   36.58  95.89  2.04   38.47   121.8  194.8   15.05   49.74   66.53      4.76
+recall per repeat of PROPOSED two-step XGBoost [85.6, 85.0, 83.5, 83.5, 85.0]
+PROPOSED two-step XGBoost          recall 95% CI [79.5, 88.5]   proposed minus this +0.0 [0.0, 0.0]
+All 5 sensors always               recall 95% CI [79.9, 88.8]   proposed minus this -0.4 [-1.1, 0.1]
+Only speed+torque (B)              recall 95% CI [71.8, 85.3]   proposed minus this +5.3 [1.4, 10.8]
+Random 10% follow-up               recall 95% CI [76.7, 86.3]   proposed minus this +2.5 [0.4, 4.9]
+Rotate A/B/C                       recall 95% CI [45.1, 58.0]   proposed minus this +32.6 [27.8, 37.6]
+Published rules, all 5 sensors     recall 95% CI [79.6, 88.3]   proposed minus this +0.1 [-1.0, 1.2]
+Published rules, two-step          recall 95% CI [79.6, 88.3]   proposed minus this +0.1 [-1.0, 1.2]
+Published rules, B only            recall 95% CI [59.3, 79.7]   proposed minus this +14.5 [4.9, 25.2]
+Two-step Random Forest             recall 95% CI [78.8, 87.9]   proposed minus this +0.7 [-0.6, 2.0]
+Two-step Hist Gradient Boosting    recall 95% CI [79.6, 88.1]   proposed minus this +0.2 [-0.9, 1.4]
+Two-step Decision Tree             recall 95% CI [72.0, 83.4]   proposed minus this +6.3 [2.8, 10.1]
+Two-step Logistic Regression       recall 95% CI [23.0, 33.5]   proposed minus this +56.5 [48.9, 62.9]
