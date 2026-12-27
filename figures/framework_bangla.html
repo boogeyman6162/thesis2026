@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><style>
+@font-face{font-family:HS;src:url(fonts/hs400.ttf);font-weight:400}@font-face{font-family:HS;src:url(fonts/hs600.ttf);font-weight:600}@font-face{font-family:HS;src:url(fonts/hs700.ttf);font-weight:700}
+*{box-sizing:border-box;margin:0}body{width:1080px;background:#fff;font:400 23px/1.4 HS;color:#1c2733;padding:44px 48px}
+h1{font-size:40px;font-weight:700;line-height:1.25}.leg{display:flex;gap:34px;margin:14px 0 8px;font-size:21px}.leg i{display:inline-block;width:26px;height:18px;border-radius:4px;margin-right:9px;vertical-align:-1px}
+section{border-top:2px solid #d5dce3;padding:24px 0 26px;margin-top:14px}h2{font-size:29px;font-weight:700;margin-bottom:4px}p.s{color:#51606e;margin-bottom:16px}
+.tr{background:#c9d9ea}.va{background:#f5b942}.te{background:#1f8a7a;color:#fff}
+.row{display:grid;align-items:center;gap:7px;margin-bottom:7px}.row b{font-weight:600;font-size:21px}.c{height:42px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:600}
+.five{grid-template-columns:96px repeat(5,1fr)}.four{grid-template-columns:96px repeat(4,1fr)}
+.ar{text-align:center;color:#51606e;font-size:21px;line-height:1.2;margin:10px 0}.ar:before{content:"";display:block;width:0;height:0;margin:0 auto 4px}
+.box{border:2.5px solid #8fa1b3;border-radius:12px;padding:14px 18px;text-align:center;background:#fff}.box.tr{background:#c9d9ea}.box b{font-weight:700;font-size:25px;display:block}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:22px}.lim{border-color:#d99a1c;background:#fff8e8}
+svg text{font-family:HS}.st{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:6px}.st div{border-left:5px solid #1f8a7a;padding:2px 0 2px 14px;font-size:21px;color:#51606e}.st b{display:block;font-size:36px;line-height:1.2;color:#1c2733}
+</style></head><body>
+<h1>পুরো কাজ এক ছবিতে</h1>
+<div class="leg"><span><i class="tr"></i>Train (শেখে)</span><span><i class="va"></i>Validation (সীমা ঠিক করে)</span><span><i class="te"></i>Test (শেষ পরীক্ষা)</span></div>
+
+<section><h2>১. ১২০টা মেশিনকে ৫ ভাগ করি</h2><p class="s">প্রতি ভাগে প্রায় ২৪টা মেশিন। প্রতিবার ১ ভাগ test, বাকি ৪ ভাগ train।</p><div id="a"></div></section>
+
+<section><h2>২. প্রতিটা fold-এর train-এর ভেতরে ৪ বার validation</h2><p class="s">Train-এর প্রায় ৯৬টা মেশিনকে ৪ ভাগ করি। এখানে test মেশিন থাকে না।</p><div id="b"></div>
+<svg width="984" height="52"><path d="M492 4V38" stroke="#51606e" stroke-width="3"/><path d="M482 34L492 48L502 34Z" fill="#51606e"/></svg>
+<div class="box va" style="border-color:#d99a1c"><b>৪ বারের সব validation score একসাথে জড়ো করি</b>গড় করি না, একটা লম্বা তালিকা বানাই</div>
+<svg width="984" height="52"><path d="M240 4V38M744 4V38" stroke="#51606e" stroke-width="3"/><path d="M230 34L240 48L250 34ZM734 34L744 48L754 34Z" fill="#51606e"/></svg>
+<div class="g2"><div class="box lim"><b>সন্দেহের সীমা ≈ ০.০২৫</b>সব score-এর উপরের ১০% যেখানে শেষ</div><div class="box lim"><b>Alarm-এর সীমা ≈ ০.১১</b>Normal-এর উপরের ১% যেখানে শেষ</div></div></section>
+
+<section><h2>৩. শেষ model শেখাই</h2><p class="s">এবার validation আলাদা না রেখে পুরো train ব্যবহার করি।</p>
+<div style="display:grid;grid-template-columns:1fr 60px 1fr 60px 1fr;align-items:center"><div class="box tr"><b>~৯৬টা মেশিন</b>~৮,০০০ inspection</div><svg width="60" height="30"><path d="M6 15H42" stroke="#51606e" stroke-width="3"/><path d="M40 5L54 15L40 25Z" fill="#51606e"/></svg><div class="box tr"><b>~১৬,০০০ row</b>২টা মাপা + ৫টা মাপা</div><svg width="60" height="30"><path d="M6 15H42" stroke="#51606e" stroke-width="3"/><path d="M40 5L54 15L40 25Z" fill="#51606e"/></svg><div class="box" style="background:#1c2733;border-color:#1c2733;color:#fff"><b>একটা XGBoost</b>৬টা feature</div></div></section>
+
+<section><h2>৪. Test মেশিনে প্রতিটা inspection-এ যা হয়</h2><p class="s">মেশিনের প্রথম inspection-এ ৫টা sensor-ই মাপি। তারপর প্রতিবার:</p>
+<svg width="984" height="528" viewBox="0 0 984 528" text-anchor="middle" fill="#1c2733" font-size="22"><defs><marker id="m" markerWidth="16" markerHeight="16" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 7L0 14Z" fill="#51606e"/></marker></defs>
+<g fill="none" stroke="#51606e" stroke-width="3" marker-end="url(#m)"><path d="M300 84V120"/><path d="M300 204V240"/><path d="M160 290H84V452"/><path d="M440 290H598"/><path d="M750 332V368"/><path d="M640 418H560V452"/><path d="M860 418H904V452"/></g>
+<rect x="100" y="4" width="400" height="80" rx="12" fill="#d9efeb" stroke="#1f8a7a" stroke-width="2.5"/><text x="300" y="38" font-weight="700" font-size="25">Speed + Torque মাপি</text><text x="300" y="68">বাকিটা history থেকে</text>
+<rect x="100" y="124" width="400" height="80" rx="12" fill="#1c2733"/><g fill="#fff"><text x="300" y="158" font-weight="700" font-size="25">XGBoost → score</text><text x="300" y="188">ঝুঁকি কতটা</text></g>
+<path d="M300 242L440 290L300 338L160 290Z" fill="#fff8e8" stroke="#d99a1c" stroke-width="2.5"/><text x="300" y="286" font-weight="600" font-size="21">সন্দেহের সীমা</text><text x="300" y="312" font-weight="600" font-size="21">পার হলো?</text>
+<text x="122" y="278" font-weight="600">না</text><text x="122" y="318" font-size="20" fill="#51606e">~৯০%</text><text x="518" y="278" font-weight="600">হ্যাঁ</text><text x="518" y="318" font-size="20" fill="#51606e">~১০%</text>
+<rect x="602" y="236" width="296" height="96" rx="12" fill="#d9efeb" stroke="#1f8a7a" stroke-width="2.5"/><text x="750" y="270" font-weight="700" font-size="24">বাকি ৩টা মাপি</text><text x="750" y="299" font-size="20">Air, Process, Wear</text><text x="750" y="323" font-size="20">একই XGBoost → নতুন score</text>
+<path d="M750 370L860 418L750 466L640 418Z" fill="#fff8e8" stroke="#d99a1c" stroke-width="2.5"/><text x="750" y="414" font-weight="600" font-size="21">Alarm-এর</text><text x="750" y="438" font-weight="600" font-size="21">সীমা পার?</text>
+<text x="600" y="406" font-weight="600">না</text><text x="884" y="406" font-weight="600">হ্যাঁ</text>
+<g font-weight="700" font-size="26" fill="#fff"><rect x="4" y="456" width="160" height="66" rx="12" fill="#4b7f52"/><text x="84" y="498">Normal</text><rect x="480" y="456" width="160" height="66" rx="12" fill="#4b7f52"/><text x="560" y="498">Normal</text><rect x="824" y="456" width="160" height="66" rx="12" fill="#b83a2e"/><text x="904" y="498">Failure</text></g></svg></section>
+
+<section style="padding-bottom:0"><h2>৫. শেষে শুধু test-এর ফল গড় করি</h2><p class="s">৫টা fold × ৫ দফা = ২৫টা পরীক্ষা</p>
+<div class="st"><div><b>৮৪.৫%</b>Recall</div><div><b>৯৮.৬%</b>Accuracy</div><div><b>০.৯১%</b>False alarm</div><div><b>২.২৭</b>গড় sensor (৫টার মধ্যে)</div></div></section>
+<script>const B='০১২৩৪৫';function g(id,n,cls,lab,name){let h='';for(let r=0;r<n;r++){h+=`<div class="row ${n==5?'five':'four'}"><b>${name} ${B[r+1]}</b>`;for(let c=0;c<n;c++)h+=`<div class="c ${c==r?cls:'tr'}">${c==r?lab:'Train'}</div>`;h+='</div>'}document.getElementById(id).innerHTML=h}g('a',5,'te','Test','Fold');g('b',4,'va','Validation','বার')</script></body></html>
