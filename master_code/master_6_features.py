@@ -8,7 +8,8 @@
 #
 #  Features: Speed, Temp_diff, Power, Torque_x_Wear, Type, Temp_age
 #  Needs   : ai4i2020.csv and AI4I-PMDI.csv in the folder below
-#  Install : pip install numpy pandas scikit-learn xgboost
+#  Install : pip install numpy pandas scikit-learn==1.6.1 xgboost==3.5.0
+#            (other versions split the machines or grow the trees slightly differently; recall can move by up to about 0.7 point)
 # =====================================================================
 import numpy as np
 import pandas as pd
