@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1450" width="1000" height="1450"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#5b6b79"/></marker></defs>
+<style>text{font-family:"Liberation Sans",Arial,Helvetica,sans-serif}.t{font-size:28px;font-weight:700;text-anchor:middle;fill:#1b2733}.h{font-size:21px;font-weight:700}.b{font-size:18px;font-weight:700;text-anchor:middle}.s{font-size:17px;text-anchor:middle;fill:#4a5a68}.l{font-size:17px}</style>
+<rect width="1000" height="1450" fill="#fff"/><text x="500" y="42" class="t">Two-Step Machine Failure Detection Framework</text>
+<rect x="30" y="64" width="940" height="262" rx="12" fill="#f4f6f8"/><text x="48" y="95" class="h" fill="#1b2733">1. Data preparation</text>
+<rect x="60" y="110" width="410" height="72" rx="8" fill="#fff" stroke="#5b6b79" stroke-width="1.8"/>
+<text x="265.0" y="141.0" class="b" fill="#1b2733">AI4I 2020</text>
+<text x="265.0" y="164.0" class="s">Five sensor values, product type</text>
+<rect x="530" y="110" width="410" height="72" rx="8" fill="#fff" stroke="#5b6b79" stroke-width="1.8"/>
+<text x="735.0" y="141.0" class="b" fill="#1b2733">AI4I-PMDI</text>
+<text x="735.0" y="164.0" class="s">Date, machine, failure type</text>
+<rect x="230" y="222" width="540" height="82" rx="8" fill="#fff" stroke="#5b6b79" stroke-width="1.8"/>
+<text x="500.0" y="247.0" class="b" fill="#1b2733">Join by UDI, sort by machine and date</text>
+<text x="500.0" y="270.0" class="s">10,000 inspections from 120 machines</text>
+<text x="500.0" y="292.0" class="s">Split by machine: none is in both training and testing</text>
+<path d="M265 182L265 202L400 202L400 220" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M735 182L735 202L600 202L600 220" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="30" y="372" width="400" height="790" rx="12" fill="#e8f0fa"/><text x="48" y="403" class="h" fill="#1f5fa8">2. Training</text>
+<text x="412" y="403" class="l" style="text-anchor:end" fill="#4a5a68">about 96 machines</text>
+<path d="M330 304L330 340L230 340L230 370" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M670 304L670 340L715 340L715 370" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="55" y="425" width="350" height="116" rx="8" fill="#fff" stroke="#1f5fa8" stroke-width="1.8"/>
+<text x="230.0" y="456.0" class="b" fill="#1b2733">Write each inspection twice</text>
+<text x="230.0" y="479.0" class="s">Row 1: only speed + torque measured</text>
+<text x="230.0" y="501.0" class="s">Row 2: all 5 sensors measured</text>
+<text x="230.0" y="523.0" class="s">(about 16,000 rows)</text>
+<rect x="55" y="577" width="350" height="138" rx="8" fill="#fff" stroke="#1f5fa8" stroke-width="1.8"/>
+<text x="230.0" y="608.0" class="b" fill="#1b2733">Build 6 features</text>
+<text x="230.0" y="631.0" class="s">Speed, Temp_diff, Power,</text>
+<text x="230.0" y="653.0" class="s">Torque_x_Wear, Type,</text>
+<text x="230.0" y="675.0" class="s">Temp_age (inspections since</text>
+<text x="230.0" y="697.0" class="s">temperature was measured)</text>
+<rect x="55" y="751" width="350" height="94" rx="8" fill="#fff" stroke="#1f5fa8" stroke-width="1.8"/>
+<text x="230.0" y="782.0" class="b" fill="#1b2733">Train one XGBoost model</text>
+<text x="230.0" y="805.0" class="s">Target: 1 = failure, 0 = not failure</text>
+<text x="230.0" y="827.0" class="s">Output: risk score</text>
+<rect x="55" y="881" width="350" height="160" rx="8" fill="#fff" stroke="#1f5fa8" stroke-width="1.8"/>
+<text x="230.0" y="912.0" class="b" fill="#1b2733">Learn two limits</text>
+<text x="230.0" y="935.0" class="s">Suspicion limit:</text>
+<text x="230.0" y="957.0" class="s">riskiest 10% of step-1 scores</text>
+<text x="230.0" y="979.0" class="s">Alarm limit:</text>
+<text x="230.0" y="1001.0" class="s">1% false alarms on normal rows</text>
+<text x="230.0" y="1023.0" class="s">(training machines only)</text>
+<path d="M230 541L230 575" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M230 715L230 749" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M230 845L230 879" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="55" y="1077" width="350" height="62" rx="8" fill="#d3e3f6" stroke="#1f5fa8" stroke-width="1.8"/>
+<text x="230.0" y="1114.0" class="b" fill="#1f5fa8">Trained model + two limits</text>
+<path d="M230 1041L230 1075" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="460" y="372" width="510" height="1048" rx="12" fill="#e6f4ec"/><text x="478" y="403" class="h" fill="#23744a">3. Testing</text>
+<text x="952" y="403" class="l" style="text-anchor:end" fill="#4a5a68">about 24 unseen machines</text>
+<rect x="485" y="425" width="460" height="72" rx="8" fill="#fff" stroke="#23744a" stroke-width="1.8"/>
+<text x="715.0" y="456.0" class="b" fill="#1b2733">First inspection of each machine</text>
+<text x="715.0" y="479.0" class="s">Measure all 5 sensors to start the history (not scored)</text>
+<rect x="485" y="533" width="310" height="116" rx="8" fill="#fff" stroke="#23744a" stroke-width="1.8"/>
+<text x="640.0" y="564.0" class="b" fill="#1b2733">Step 1: measure 2 sensors</text>
+<text x="640.0" y="587.0" class="s">Speed + torque (Control B)</text>
+<text x="640.0" y="609.0" class="s">From history: last temperatures,</text>
+<text x="640.0" y="631.0" class="s">counted tool wear</text>
+<rect x="485" y="685" width="310" height="50" rx="8" fill="#fff" stroke="#23744a" stroke-width="1.8"/>
+<text x="640.0" y="716.0" class="b" fill="#1b2733">XGBoost gives risk score</text>
+<path d="M640 765.0L790.0 820L640 875.0L490.0 820Z" fill="#fdf3dc" stroke="#8a5a00" stroke-width="1.8"/>
+<text x="640" y="815.5" class="b" fill="#1b2733">Score ≥</text>
+<text x="640" y="836.5" class="b" fill="#1b2733">suspicion limit?</text>
+<rect x="485" y="925" width="310" height="94" rx="8" fill="#fff" stroke="#23744a" stroke-width="1.8"/>
+<text x="640.0" y="956.0" class="b" fill="#1b2733">Step 2: measure 3 more</text>
+<text x="640.0" y="979.0" class="s">Air, process, tool wear</text>
+<text x="640.0" y="1001.0" class="s">Save new temperatures in history</text>
+<rect x="485" y="1055" width="310" height="50" rx="8" fill="#fff" stroke="#23744a" stroke-width="1.8"/>
+<text x="640.0" y="1086.0" class="b" fill="#1b2733">Same XGBoost scores again</text>
+<path d="M640 1131.0L790.0 1186L640 1241.0L490.0 1186Z" fill="#fdf3dc" stroke="#8a5a00" stroke-width="1.8"/>
+<text x="640" y="1181.5" class="b" fill="#1b2733">Score &gt;</text>
+<text x="640" y="1202.5" class="b" fill="#1b2733">alarm limit?</text>
+<rect x="485" y="1290" width="310" height="62" rx="8" fill="#fbeae8" stroke="#b3372b" stroke-width="1.8"/>
+<text x="640.0" y="1327.0" class="b" fill="#b3372b">FAILURE ALARM</text>
+<rect x="835" y="960" width="115" height="86" rx="8" fill="#cfe9da" stroke="#23744a" stroke-width="1.8"/>
+<text x="892.5" y="1009.0" class="b" fill="#23744a">NORMAL</text>
+<path d="M640 497L640 531" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M640 649L640 683" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M640 735L640 763" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M640 875L640 923" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M640 1019L640 1053" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M640 1105L640 1129" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M640 1241L640 1288" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M790 820L892 820L892 958" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M790 1186L892 1186L892 1048" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="798" y="808" class="l" style="text-anchor:start" fill="#1b2733">No (about 91%)</text>
+<text x="652" y="906" class="l" style="text-anchor:start" fill="#1b2733">Yes (about 9%)</text>
+<text x="800" y="1210" class="l" style="text-anchor:start" fill="#1b2733">No</text>
+<text x="652" y="1270" class="l" style="text-anchor:start" fill="#1b2733">Yes</text>
+<text x="715" y="1390" class="l" style="text-anchor:middle" fill="#4a5a68">Then repeat for the next inspection of the machine</text>
+<path d="M405 1108L445 1108L445 710L483 710" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)" stroke-dasharray="7 5"/>
+<rect x="30" y="1190" width="400" height="230" rx="12" fill="#fdf3dc"/><text x="48" y="1221" class="h" fill="#8a5a00">4. Evaluation</text>
+<rect x="55" y="1236" width="350" height="160" rx="8" fill="#fff" stroke="#8a5a00" stroke-width="1.8"/>
+<text x="230.0" y="1267.0" class="b" fill="#1b2733">Check every decision</text>
+<text x="230.0" y="1290.0" class="s">Normal or failure vs the true label</text>
+<text x="230.0" y="1312.0" class="s">Recall, accuracy, precision,</text>
+<text x="230.0" y="1334.0" class="s">false alarms, average sensors used</text>
+<text x="230.0" y="1356.0" class="s">Baselines: AI4I 2020 paper,</text>
+<text x="230.0" y="1378.0" class="s">all 5 sensors, random, rotating A/B/C</text>
+<path d="M460 1316L407 1316" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)"/></svg>
