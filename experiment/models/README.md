@@ -60,3 +60,4 @@ Bagged trees on the six original columns with all sensors, alarm limit set on th
 
 ## Main design with Air and Process as separate columns (`two_temps_pairs.py`, `results_two_temps_pairs.txt`, splits 121-125)
 Same model, two-step rule, limits and label as the main notebook; only the Gap column is replaced by Air and Process. Recall 79.40% against 85.05% with Gap, lower on all five seeds; most of the loss is heat failures (96.0 against 110.8 of 114 caught). Products of two columns cannot give a difference. If the model also subtracts every pair of columns automatically (`two_diff`), recall is 84.38% with the two temperatures still separate in the matrix.
+What each automatic step adds with the two temperatures separate: nothing 75.74% recall (`two_plain`), only products 79.40% (`two`), only subtractions 80.84% (`two_only_diff`), both 84.38% (`two_diff`).

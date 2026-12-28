@@ -1,6 +1,6 @@
 """Main v2 design, but with Air and Process as two separate columns instead of Gap.
 Everything else (model, two-step rule, limits, splits, label) is taken from the main notebook.
-usage: python two_temps_pairs.py gap|two|two_diff [all5]"""
+usage: python two_temps_pairs.py gap|two|two_diff|two_plain|two_only_diff [all5]"""
 import ast, json, re, sys, os
 import numpy as np, pandas as pd
 from joblib import Parallel, delayed
@@ -42,6 +42,13 @@ if kind == "two_diff":
             FeatureUnion([("pairs", PolynomialFeatures(degree=2, interaction_only=True, include_bias=False)),
                           ("diff", FunctionTransformer(differences))]),
             ExtraTreesClassifier(n_estimators=150, min_samples_leaf=2, max_features=None, n_jobs=1, random_state=1))
+
+if kind in ("two_plain", "two_only_diff"):      # no pairs at all / only the subtractions
+    def model():
+        steps = [SimpleImputer(strategy="median")]
+        if kind == "two_only_diff":
+            steps.append(FeatureUnion([("raw", FunctionTransformer()), ("diff", FunctionTransformer(differences))]))
+        return make_pipeline(*steps, ExtraTreesClassifier(n_estimators=150, min_samples_leaf=2, max_features=None, n_jobs=1, random_state=1))
 
 causes = ["HDF", "OSF", "PWF", "TWF"]
 def one(seed, fold, tr, te):
