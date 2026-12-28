@@ -64,3 +64,6 @@ What each automatic step adds with the two temperatures separate: nothing 75.74%
 
 ## Nine models with Air and Process as separate columns (`master_code/COLAB_2_temperatures_9_models.ipynb`, `results_2_temperatures_9_models.csv`)
 Every model gets the same six columns and the same automatic products and subtractions. The earlier settings of XGBoost, LightGBM, Random Forest and SVM were compared by F1 on splits 131-133 and the better one kept; the table is from splits 121-125. Random Forest (F1 80.64), Extra Trees (80.43) and the soft-voting ensemble (80.23) are practically equal.
+
+## Which automatic pairs matter (`which_pairs.py`, `results_which_pairs.txt`)
+Extra Trees, six columns with Air and Process separate. By share of split gain the first three of the 36 values are Process - Air (13.8%), Torque x Wear (10.8%) and Torque x Speed (7.8%). Splits 131-133: all 30 pairs 84.18% recall, only these three 85.09%, all except these three 73.77%, none 74.97%. Only these three on 121-125: recall 85.53%, accuracy 98.67%, precision 77.42% (all 30: 84.38%, 98.62%, 76.83%); on 151-155: 85.17% against 84.50%. The three pairs match the formulas behind the synthetic heat, overstrain and power labels, which must be disclosed.

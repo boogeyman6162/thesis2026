@@ -1,0 +1,48 @@
+share of all splits' gain (%), mean of 15 training sets
+P-A    13.8
+TxW    10.8
+SxT     7.8
+TxA     4.9
+T-Y     4.4
+T       4.2
+TxP     3.9
+SxP     3.1
+S       3.1
+SxA     3.0
+A-S     3.0
+T-S     2.9
+S-Y     2.9
+P-S     2.8
+P-T     2.7
+A       2.1
+A-T     1.8
+W-S     1.8
+A-Y     1.7
+W       1.6
+W-Y     1.5
+P-W     1.5
+A-W     1.5
+WxA     1.4
+WxP     1.4
+P       1.4
+SxW     1.2
+AxP     1.2
+P-Y     1.1
+W-T     1.1
+YxT     0.8
+YxW     0.8
+YxS     0.7
+YxP     0.7
+YxA     0.7
+Y       0.6
+
+P-A,TxS | seeds 131-133: recall 83.68 acc 98.61 prec 77.15 F1 80.27 wrong 82.7 | HDF 111.7/114 OSF 95.0/98 PWF 89.0/90 TWF 6.7/46
+TxS,TxW | seeds 131-133: recall 80.58 acc 98.52 prec 76.65 F1 78.54 wrong 82.0 | HDF 99.3/114 OSF 97.7/98 PWF 89.3/90 TWF 6.0/46
+P-A,TxW | seeds 131-133: recall 82.08 acc 98.47 prec 74.99 F1 78.36 wrong 91.3 | HDF 113.7/114 OSF 97.7/98 PWF 78.7/90 TWF 7.3/46
+P-A,TxS,TxW | seeds 131-133: recall 85.09 acc 98.66 prec 77.49 F1 81.11 wrong 82.3 | HDF 113.3/114 OSF 98.0/98 PWF 89.3/90 TWF 6.7/46
+none | seeds 131-133: recall 74.97 acc 98.33 prec 75.34 F1 75.14 wrong 82.0 | HDF 97.0/114 OSF 92.7/98 PWF 77.0/90 TWF 6.7/46
+YxS,YxT,YxW,YxA,YxP,SxW,SxA,SxP,TxA,TxP,WxA,WxP,AxP,S-Y,T-Y,W-Y,A-Y,P-Y,T-S,W-S,A-S,P-S,W-T,A-T,P-T,A-W,P-W | seeds 131-133: recall 73.77 acc 98.28 prec 74.82 F1 74.26 wrong 83.0 | HDF 93.7/114 OSF 90.3/98 PWF 77.7/90 TWF 6.7/46
+all | seeds 131-133: recall 84.18 acc 98.56 prec 75.87 F1 79.80 wrong 89.3 | HDF 112.7/114 OSF 97.7/98 PWF 86.7/90 TWF 7.3/46
+P-A,TxS,TxW | seeds 121-125: recall 85.53 acc 98.67 prec 77.42 F1 81.26 wrong 83.2 | HDF 112.8/114 OSF 98.0/98 PWF 89.8/90 TWF 8.2/46
+P-A,TxS,TxW | seeds 151-155: recall 85.17 acc 98.68 prec 77.77 F1 81.29 wrong 81.2 | HDF 112.6/114 OSF 98.0/98 PWF 89.6/90 TWF 7.4/46
+all | seeds 151-155: recall 84.50 acc 98.60 prec 76.53 F1 80.31 wrong 86.4 | HDF 112.4/114 OSF 98.0/98 PWF 86.8/90 TWF 8.2/46
