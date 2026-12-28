@@ -26,3 +26,6 @@ The earlier 6 features with XGBoost: 84.50% / 84.44%. The difference is within i
 Adding torque x wear as a seventh feature: 85.89% / 85.77%.
 
 Temp_age instead of Power (`results_gap_age_final.txt`): recall 81.80% / 82.34%, accuracy 98.53% / 98.54%, 2.22 sensors. No recall gain over the 5-feature gap version (82.34% / 82.10%).
+
+Type encoding without power (`type_encoding.py`, `results_type_encoding.txt`): 0/1/2 and 1/2/3 give identical results (82.22% recall); one-hot gives 81.62%. The 0.1 point to the 82.34% above comes only from the column order.
+The earlier 6 features without power fall to about 69-70% recall, because torque is then only present inside torque x wear.
