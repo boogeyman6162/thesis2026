@@ -1,0 +1,6 @@
+Total row: 10000  Machine: 120
+missing sensor values: 0 | rows 10000 | duplicate UDI 0
+machines in both train and test: 0
+changed after scrambling test labels: 0 of 9880
+changed after scrambling unmeasured sensors: 0 of 9880
+changed after scrambling the future: 0 of 4850
