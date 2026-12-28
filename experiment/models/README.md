@@ -8,3 +8,9 @@ Recall at 1%: Extra Trees (150 trees, all features per split) 85.05 / 85.11, XGB
 Pooled difference +0.60 points [-0.41, +1.82] at the 1% limit and +2.37 [+0.81, +4.12] at the 0.5% limit.
 Voting ensembles are no better than Extra Trees alone. Adding a neural network lowers recall.
 XGBoost had 82.5% recall on screening splits 131-133, so its recall depends somewhat on the split.
+
+## Ranking by F1 (`ranking.py`, `ranking_final_121_125.csv`)
+Splits 121-125, 1% alarm limit, AI4I 2020 label, 333 failures in 9,880 scored inspections. Averages of 5 repeats; every count was checked against scikit-learn.
+Settings: the setting with the best F1 on the screening splits 131-133 represents each family (LightGBM: default instead of 300 trees, F1 79.1 against 77.5 there; the two CatBoost settings tied and depth 7 was kept). XGBoost keeps the settings of the thesis.
+Only the 95% interval of the difference to XGBoost shows whether a rank is certain: the first 14 models in the one-row-per-family table overlap with XGBoost.
+The order changes with the splits: on 141-145 the voting of all 6 tree models was first (80.6), Extra Trees second (80.4), XGBoost last of the four tested (79.7). The Decision Tree had the highest F1 on 131-133 (81.2) with 77.4% recall, but only 77.6 on 121-125 (standard deviation 5.5 between repeats).
