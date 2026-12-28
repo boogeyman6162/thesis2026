@@ -1,0 +1,9 @@
+gap inputs the explainer sees: 5 | values inside the model: 15 | failures explained: 34
+SHAP mean |value|: {'Type': 0.014, 'Speed': 0.175, 'Torque': 0.313, 'Wear': 0.07, 'Gap': 0.212} | sum check error 0.0 | 1 s
+SHAP heat failures only (20): {'Type': 0.012, 'Speed': 0.225, 'Torque': 0.19, 'Wear': 0.033, 'Gap': 0.35}
+LIME for UDI 8027 risk 0.82 {'Torque > 46.70': 0.24, 'Wear > 163.00': 0.094, 'Type <= 0.00': 0.018, 'Speed <= 1423.00': 0.004, 'Gap > 11.00': -0.001} | fit R2 0.22 | 0 s
+two_diff inputs the explainer sees: 6 | values inside the model: 36 | failures explained: 34
+SHAP mean |value|: {'Type': 0.013, 'Speed': 0.195, 'Torque': 0.274, 'Wear': 0.062, 'Air': 0.196, 'Process': 0.041} | sum check error 0.0 | 2 s
+SHAP heat failures only (20): {'Type': 0.012, 'Speed': 0.265, 'Torque': 0.161, 'Wear': 0.033, 'Air': 0.316, 'Process': 0.058}
+LIME for UDI 8027 risk 0.53 {'Torque > 46.70': 0.178, 'Speed <= 1423.00': 0.114, 'Wear > 163.00': 0.081, 'Process > 311.00': -0.043, 'Type <= 0.00': 0.017, '299.80 < Air <= 301.40': 0.013} | fit R2 0.18 | 0 s
+correlation Air-Process: 0.88
