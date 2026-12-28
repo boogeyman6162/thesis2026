@@ -48,3 +48,12 @@ The degree-2 kernel combines columns in pairs inside the SVM, so the model can l
 
 ## Two temperatures or the gap, with and without Type (`results_two_temperatures_type.txt`, splits 121-125, Extra Trees)
 Recall: Type + gap 82.22%, no Type + gap 79.82%, Type + two temperatures 76.10%, no Type + two temperatures 74.11%.
+
+## Automatic pairs (`better.py`, `results_better_final.txt`) - main design
+The training matrix stays Type, Speed, Torque, Wear, Gap. Inside the model, all 10 pairwise products of these five columns are made automatically (`PolynomialFeatures`, interaction only) before Extra Trees; no formula is picked by hand. Two of the ten (Torque x Speed, Torque x Wear) are formulas behind the synthetic labels, which must be disclosed.
+Chosen on splits 131-133. 1% limit, 2.29 sensors: recall 85.05%, accuracy 98.65%, precision 77.15% on 121-125, and 84.80%, 98.64%, 77.04% on the never-used splits 151-155. All five sensors always: 84.80% and 84.50% recall.
+Caught by cause on 121-125: heat 101.8/105, overstrain 97.8/98, power 77.6/78, tool wear 6.0/42, no listed cause 0/9. Tool wear failures are random in the data, so little recall is left to gain without more false alarms.
+A tool-life rule and monotone XGBoost were also tried on 131-133 and did not help.
+
+## The paper's model rebuilt (`baseline_rebuild.py`)
+Bagged trees on the six original columns with all sensors, alarm limit set on the test rows so that false alarms equal the paper's 1.25%: recall 79.2% with random folds, 74.2% on unseen machines. The paper's 86.7% was not reproduced; it gives no code or model settings.
