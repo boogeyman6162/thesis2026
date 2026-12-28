@@ -1,0 +1,36 @@
+alarm limit .01   (* = all 5 sensors; its sensor count is 5)
+splits [121, 122, 123, 124, 125]
+                               Model  Recall  Accuracy  Precision     F1  Caught of 333  Wrong alarms  Average sensors  F1 sd F1 minus "gap | Extra Trees" (95% CI)
+1   gap | Extra Trees (all features)   82.34     98.52      75.80  78.93          274.2          87.6             2.29   0.81      +0.00 [+0.00, +0.00]
+2          gap | Vote: ET + CatBoost   82.28     98.50      75.37  78.67          274.0          89.6             2.30   0.84      -0.26 [-1.32, +0.74]
+3  gap* | Extra Trees (all features)   82.28     98.48      75.10  78.52          274.0          91.0             2.29   0.75      -0.41 [-1.38, +0.64]
+4          raw | Vote: ET + CatBoost   76.46     98.31      74.11  75.26          254.6          89.0             2.29   0.53      -3.67 [-6.34, -1.01]
+5  raw* | Extra Trees (all features)   75.98     98.29      74.02  74.97          253.0          89.0             2.29   1.46      -3.96 [-6.21, -1.58]
+6   raw | Extra Trees (all features)   76.10     98.26      73.27  74.64          253.4          92.6             2.29   0.64      -4.29 [-6.82, -1.75]
+alarm limit .0125   (* = all 5 sensors; its sensor count is 5)
+splits [121, 122, 123, 124, 125]
+                               Model  Recall  Accuracy  Precision     F1  Caught of 333  Wrong alarms  Average sensors  F1 sd F1 minus "gap | Extra Trees" (95% CI)
+1  gap* | Extra Trees (all features)   83.18     98.34      71.91  77.13          277.0         108.4             2.29   1.03      +0.41 [-0.57, +1.52]
+2   gap | Extra Trees (all features)   83.12     98.30      71.24  76.72          276.8         111.8             2.29   0.86      +0.00 [+0.00, +0.00]
+3          gap | Vote: ET + CatBoost   83.60     98.29      70.85  76.70          278.4         114.6             2.30   0.85      -0.02 [-1.13, +0.95]
+4          raw | Vote: ET + CatBoost   79.10     98.14      69.74  74.11          263.4         114.4             2.29   0.38      -2.61 [-5.11, -0.20]
+5  raw* | Extra Trees (all features)   78.14     98.16      70.47  74.09          260.2         109.4             2.29   1.66      -2.64 [-4.80, -0.41]
+6   raw | Extra Trees (all features)   78.14     98.09      69.22  73.40          260.2         115.8             2.29   0.98      -3.32 [-5.69, -1.04]
+alarm limit .015   (* = all 5 sensors; its sensor count is 5)
+splits [121, 122, 123, 124, 125]
+                               Model  Recall  Accuracy  Precision     F1  Caught of 333  Wrong alarms  Average sensors  F1 sd F1 minus "gap | Extra Trees" (95% CI)
+1  gap* | Extra Trees (all features)   83.60     98.11      67.85  74.90          278.4         132.2             2.29   1.26      +0.69 [-0.33, +1.83]
+2   gap | Extra Trees (all features)   83.54     98.04      66.77  74.21          278.2         138.8             2.29   1.63      +0.00 [+0.00, +0.00]
+3          gap | Vote: ET + CatBoost   83.96     98.03      66.43  74.17          279.6         141.4             2.30   0.97      -0.04 [-1.04, +0.86]
+4  raw* | Extra Trees (all features)   80.00     97.96      66.37  72.54          266.4         135.2             2.29   1.19      -1.67 [-3.94, +0.65]
+5          raw | Vote: ET + CatBoost   80.66     97.94      65.82  72.48          268.6         139.6             2.29   0.61      -1.73 [-4.25, +0.79]
+6   raw | Extra Trees (all features)   79.28     97.91      65.77  71.89          264.0         137.4             2.29   0.55      -2.31 [-4.77, +0.08]
+alarm limit .02   (* = all 5 sensors; its sensor count is 5)
+splits [121, 122, 123, 124, 125]
+                               Model  Recall  Accuracy  Precision     F1  Caught of 333  Wrong alarms  Average sensors  F1 sd F1 minus "gap | Extra Trees" (95% CI)
+1  gap* | Extra Trees (all features)   84.44     97.69      61.53  71.18          281.2         176.2             2.29   1.35      +0.88 [-0.16, +1.94]
+2   gap | Extra Trees (all features)   84.56     97.59      60.17  70.30          281.6         186.8             2.29   1.39      +0.00 [+0.00, +0.00]
+3          gap | Vote: ET + CatBoost   84.98     97.53      59.31  69.85          283.0         194.4             2.30   1.04      -0.44 [-1.38, +0.38]
+4  raw* | Extra Trees (all features)   82.16     97.55      60.04  69.38          273.6         182.2             2.29   0.93      -0.92 [-3.29, +1.47]
+5   raw | Extra Trees (all features)   81.98     97.51      59.45  68.91          273.0         186.4             2.29   1.20      -1.39 [-4.00, +1.12]
+6          raw | Vote: ET + CatBoost   82.70     97.48      59.03  68.89          275.4         191.2             2.29   0.51      -1.41 [-3.91, +0.97]
