@@ -1,0 +1,8 @@
+splits [121, 122, 123, 124, 125]
+                                            Model  Recall  Accuracy  Precision     F1  Caught of 333  Wrong alarms  Average sensors  F1 sd F1 minus ET (now) (95% CI)
+1  ET, one model per cause | follow 0.1 | views 1   82.58     98.53      75.94  79.12          275.0          87.2             2.29   0.66      +0.27 [-0.94, +1.57]
+2                 ET (now) | follow 0.1 | views 1   82.22     98.51      75.75  78.84          273.8          87.8             2.29   0.94      +0.00 [+0.00, +0.00]
+splits [141, 142, 143, 144, 145]
+                                            Model  Recall  Accuracy  Precision     F1  Caught of 333  Wrong alarms  Average sensors  F1 sd F1 minus ET (now) (95% CI)
+1  ET, one model per cause | follow 0.1 | views 1   82.70     98.54      76.11  79.26          275.4          86.6             2.29   0.59      +0.45 [-0.48, +1.44]
+2                 ET (now) | follow 0.1 | views 1   81.98     98.51      75.91  78.81          273.0          87.0             2.29   1.02      +0.00 [+0.00, +0.00]

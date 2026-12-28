@@ -37,3 +37,6 @@ Code: `master_code/COLAB_FINAL_5_features.txt`. Power and Strain repeat the form
 
 ## Without history (`no_history.py`, `results_no_history_screen.txt`, splits 131-133 only)
 Step 1 sees only Type, Speed and Torque; everything that needs an unmeasured sensor is blank. At a 10% follow-up (2.3 sensors) the best recall is 48% (original columns), 58% (gap) and 54% (five features), against 75%, 81% and 86% with history on the same splits. Sending 30% to step 2 (2.9 sensors) gives at most 57%, 79% and 77%.
+
+## Other methods without products (`gap_methods.py`, `results_gap_methods_screen.txt`, `results_gap_methods_final.txt`)
+Type, Speed, Torque, Wear, Gap with history. One Extra Trees model per failure cause gives 82.58% recall against 82.22% for one model (splits 121-125) and 82.70% against 81.98% (141-145); the F1 differences are not certain. One model per step, more trees, more training views and more follow-up do not help clearly.
