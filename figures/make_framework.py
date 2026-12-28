@@ -28,7 +28,7 @@ box(55,599,350,94,'5 features',['Type, Speed, Torque, Wear,','Gap (process − a
 # the model: one pipeline, pair products are made inside it
 o.append(f'<rect x="55" y="727" width="350" height="212" rx="8" fill="#fff" stroke="{BLUE}" stroke-width="1.8"/>')
 o.append(f'<text x="230" y="754" class="b" fill="{INK}">Train one model</text>')
-box(75,768,310,66,'Pairwise products',['automatic, from the 5 features'],BLUE,BL)
+box(75,768,310,66,'10 pairwise products',['automatic: 5 + 10 = 15 values'],BLUE,BL)
 box(75,862,310,62,'Extra Trees',['gives a risk score'],BLUE,BL); arr((230,834),(230,860))
 box(55,973,350,160,'Learn two limits',['Suspicion limit:','riskiest 10% of step-1 scores','Alarm limit:','1% false alarms on normal rows','(training machines only)'],BLUE)
 box(55,1167,350,62,'Trained model + two limits',[],BLUE,'#d3e3f6',BLUE)

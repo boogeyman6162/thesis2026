@@ -32,8 +32,8 @@
 <rect x="55" y="727" width="350" height="212" rx="8" fill="#fff" stroke="#1f5fa8" stroke-width="1.8"/>
 <text x="230" y="754" class="b" fill="#1b2733">Train one model</text>
 <rect x="75" y="768" width="310" height="66" rx="8" fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.8"/>
-<text x="230.0" y="796.0" class="b" fill="#1b2733">Pairwise products</text>
-<text x="230.0" y="819.0" class="s">automatic, from the 5 features</text>
+<text x="230.0" y="796.0" class="b" fill="#1b2733">10 pairwise products</text>
+<text x="230.0" y="819.0" class="s">automatic: 5 + 10 = 15 values</text>
 <rect x="75" y="862" width="310" height="62" rx="8" fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.8"/>
 <text x="230.0" y="888.0" class="b" fill="#1b2733">Extra Trees</text>
 <text x="230.0" y="911.0" class="s">gives a risk score</text>
