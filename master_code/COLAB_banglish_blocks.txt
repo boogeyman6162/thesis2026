@@ -176,18 +176,26 @@ def run(name, make_model):
     total = r.TP + r.FP + r.FN + r.TN
 
     # 5 bar er average
-    result = {
-        "Recall (%)": (100 * r.TP / (r.TP + r.FN)).mean(),
-        "Accuracy (%)": (100 * (r.TP + r.TN) / total).mean(),
-        "Precision (%)": (100 * r.TP / (r.TP + r.FP)).mean(),
-        "F1 Score (%)": (100 * 2 * r.TP / (2 * r.TP + r.FP + r.FN)).mean(),
-        "False Alarm (%)": (100 * r.FP / (r.FP + r.TN)).mean(),
-        "Average Sensor": (r.sensor / total).mean(),
-    }
-    all_results[name] = result
-    print(name)
-    for key, value in result.items():
-        print(f"{key}: {value:.2f}")
+    recall = (100 * r.TP / (r.TP + r.FN)).mean()
+    accuracy = (100 * (r.TP + r.TN) / total).mean()
+    precision = (100 * r.TP / (r.TP + r.FP)).mean()
+    f1 = (100 * 2 * r.TP / (2 * r.TP + r.FP + r.FN)).mean()
+    false_alarm = (100 * r.FP / (r.FP + r.TN)).mean()
+    avg_sensor = (r.sensor / total).mean()
+
+    # last er comparison table er jonno joma rakhlam
+    all_results[name] = {"Recall (%)": recall, "Accuracy (%)": accuracy, "Precision (%)": precision,
+                         "F1 Score (%)": f1, "False Alarm (%)": false_alarm, "Average Sensor": avg_sensor}
+
+    print(f"________ RESULT: {name} ________")
+    print(f"Recall          : {recall:.2f} %")
+    print(f"Accuracy        : {accuracy:.2f} %")
+    print(f"False alarm     : {false_alarm:.2f} %")
+    print(f"Precision       : {precision:.2f} %")
+    print(f"F1 score        : {f1:.2f} %")
+    print(f"Sensor use      : {avg_sensor:.2f} out of 5")
+    print(f"Failures caught : {r.TP.mean():.1f} out of {(r.TP + r.FN).mean():.0f}")
+    print(f"Wrong alarms    : {r.FP.mean():.1f}")
 
 
 # ===== BLOCK 5: XGBoost =====
