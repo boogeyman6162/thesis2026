@@ -67,3 +67,6 @@ Every model gets the same six columns and the same automatic products and subtra
 
 ## Which automatic pairs matter (`which_pairs.py`, `results_which_pairs.txt`)
 Extra Trees, six columns with Air and Process separate. By share of split gain the first three of the 36 values are Process - Air (13.8%), Torque x Wear (10.8%) and Torque x Speed (7.8%). Splits 131-133: all 30 pairs 84.18% recall, only these three 85.09%, all except these three 73.77%, none 74.97%. Only these three on 121-125: recall 85.53%, accuracy 98.67%, precision 77.42% (all 30: 84.38%, 98.62%, 76.83%); on 151-155: 85.17% against 84.50%. The three pairs match the formulas behind the synthetic heat, overstrain and power labels, which must be disclosed.
+
+## Nine models with only the three useful pairs (`master_code/COLAB_3_pairs_9_models.ipynb`, `results_3_pairs_9_models.csv`, splits 121-125)
+Six columns in the matrix; every model computes Process - Air, Torque x Speed and Torque x Wear inside its pipeline. Model settings are the ones used with all pairs. Extra Trees: recall 85.53%, accuracy 98.67%, precision 77.42%, F1 81.26, 2.29 sensors; all five sensors always: 85.11%. Random Forest is close (F1 80.89).
