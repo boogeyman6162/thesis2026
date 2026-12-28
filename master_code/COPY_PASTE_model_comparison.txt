@@ -1,0 +1,267 @@
+######################################################################
+# MODEL COMPARISON: 8 models, same 6 features, same two-step sensing
+# Paste everything into ONE Colab cell, or one block per cell (top to bottom).
+######################################################################
+
+######################################################################
+# STEP 1: Setup
+######################################################################
+!pip install -q scikit-learn==1.6.1 xgboost==3.5.0 lightgbm==4.7.0
+
+import os
+os.environ["PYTHONWARNINGS"] = "ignore"
+import numpy as np
+import pandas as pd
+from joblib import Parallel, delayed
+from sklearn.model_selection import StratifiedGroupKFold
+from sklearn.pipeline import make_pipeline
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.svm import SVC
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import RandomForestClassifier, StackingClassifier
+from xgboost import XGBClassifier
+from lightgbm import LGBMClassifier
+
+if not (os.path.exists("ai4i2020.csv") and os.path.exists("AI4I-PMDI.csv")):
+    from google.colab import files
+    files.upload()                                   # choose both CSV files
+
+
+######################################################################
+# STEP 2: Data
+######################################################################
+a = pd.read_csv("ai4i2020.csv", encoding="utf-8-sig").rename(columns={
+    "Air temperature [K]": "Air", "Process temperature [K]": "Process",
+    "Rotational speed [rpm]": "Speed", "Torque [Nm]": "Torque",
+    "Tool wear [min]": "Wear", "Machine failure": "Failure2020"})
+p = pd.read_csv("AI4I-PMDI.csv", encoding="utf-8-sig")
+data = a[["UDI", "Type", "Air", "Process", "Speed", "Torque", "Wear", "Failure2020"]].merge(
+    p[["UDI", "Date", "System", "Diagnostic"]], on="UDI", validate="1:1")
+data["Date"] = pd.to_datetime(data["Date"], dayfirst=True)
+data = data.sort_values(["System", "Date", "UDI"]).reset_index(drop=True)
+
+N = len(data)
+machine = data["System"].values
+position = data.groupby("System").cumcount().values              # 0 = first inspection of a machine
+air, process, speed, torque, wear = data[["Air", "Process", "Speed", "Torque", "Wear"]].values.astype(float).T
+type_code = data["Type"].map({"L": 0, "M": 1, "H": 2}).values.astype(float)
+
+# Tool wear estimated by counting earlier products (L=2, M=3, H=5 minutes)
+minutes = data["Type"].map({"L": 2, "M": 3, "H": 5})
+wear_counted = (minutes.groupby(data["System"]).cumsum() - minutes).values.astype(float)
+
+KNOWN = ["Heat Dissipation Failure", "Power Failure", "Overstrain Failure", "Tool Wear Failure"]
+target = data["Diagnostic"].isin(KNOWN).astype(int).values            # what the models learn
+any_failure = (data["Diagnostic"] != "No failure").astype(int).values
+failure_2020 = data["Failure2020"].values                             # used only for the final score
+
+
+######################################################################
+# STEP 3: The 6 features
+######################################################################
+def make_features(rows, all_measured, last_temp):
+    """all_measured=False: only speed and torque are new.  True: all five sensors are new.
+       last_temp: row where the temperatures were last measured (-1 = never)"""
+    known, last = last_temp >= 0, np.maximum(last_temp, 0)
+    if all_measured:
+        temp_diff, wear_now, temp_age = process[rows] - air[rows], wear[rows], np.zeros(len(rows))
+    else:
+        temp_diff = np.where(known, process[last] - air[last], np.nan)
+        wear_now = wear_counted[rows]
+        temp_age = np.where(known, rows - last, np.nan)
+    power = torque[rows] * speed[rows] * 2 * np.pi / 60
+    return np.column_stack([speed[rows], temp_diff, power, torque[rows] * wear_now, type_code[rows], temp_age])
+
+# For training only: imitate old temperature readings (15% random rows + every first inspection)
+measured_before = (np.random.default_rng(1).random(N) < 0.15) | (position == 0)
+newest = np.maximum.accumulate(np.where(measured_before, np.arange(N), -1))
+TRAIN_LAST = np.full(N, -1)
+TRAIN_LAST[1:] = newest[:-1]
+TRAIN_LAST[position == 0] = -1
+
+
+######################################################################
+# STEP 4: Training and the two-step inspection
+######################################################################
+def train_model(make_model, rows):
+    X = np.vstack([make_features(rows, False, TRAIN_LAST[rows]),      # each inspection is shown twice
+                   make_features(rows, True, TRAIN_LAST[rows])])
+    y = np.tile(target[rows], 2)
+    model = make_model()
+    if isinstance(model, StackingClassifier):                         # keep each machine in one inner fold
+        folds = StratifiedGroupKFold(4, shuffle=True, random_state=7)
+        model.cv = list(folds.split(X, y, np.tile(machine[rows], 2)))
+    return model.fit(X, y)
+
+def risk(model, X):
+    if hasattr(model, "predict_proba"):
+        return model.predict_proba(X)[:, 1].astype(float)
+    return 1 / (1 + np.exp(-model.decision_function(X)))              # SVM
+
+def inspect(model, rows, suspicion_limit):
+    rows = np.sort(rows)                                              # by machine, then by date
+    rows = rows[position[rows] > 0]                                   # first inspection measures all, not scored
+    m, order = machine[rows], np.arange(len(rows))
+    last = rows - position[rows]                                      # temperatures of the first inspection
+    score = risk(model, make_features(rows, False, last))             # STEP 1: speed + torque
+    sensors = np.full(len(rows), 2)
+    if np.isinf(suspicion_limit):
+        return rows, score, sensors
+    score_all = risk(model, make_features(rows, True, last))          # used only where step 2 happens
+    waiting = np.ones(len(rows), bool)
+    while True:
+        risky = np.flatnonzero(waiting & (score > suspicion_limit))
+        if len(risky) == 0:
+            return rows, score, sensors
+        now = risky[np.unique(m[risky], return_index=True)[1]]        # next risky inspection of each machine
+        later = np.zeros(len(rows), bool)
+        for k in now:
+            waiting[(m == m[k]) & (order <= k)] = False               # these inspections are finished
+            after = (m == m[k]) & (order > k)
+            last[after] = rows[k]                                     # later inspections use the new temperatures
+            later |= after
+        if later.any():
+            score[later] = risk(model, make_features(rows[later], False, last[later]))
+        score[now], sensors[now] = score_all[now], 5                  # STEP 2: all five sensors
+
+
+######################################################################
+# STEP 5: Two limits and the test
+######################################################################
+SUSPICIOUS_SHARE = 0.10                                               # riskiest 10% go to step 2
+FALSE_ALARM_LIMIT = 0.01                                              # 1% false alarms allowed in training
+SPLIT_SEEDS = [121, 122, 123, 124, 125]
+ANSWERS = {}
+
+def make_limits(make_model, train, fold):
+    inner = StratifiedGroupKFold(4, shuffle=True, random_state=3000 + fold)
+    parts = [(train_model(make_model, train[i]), train[j])
+             for i, j in inner.split(train, any_failure[train], machine[train])]
+    first_scores = np.concatenate([inspect(model, r, np.inf)[1] for model, r in parts])
+    suspicion_limit = np.quantile(first_scores, 1 - SUSPICIOUS_SHARE)
+    normal = []
+    for model, r in parts:
+        q, s, _ = inspect(model, r, suspicion_limit)
+        normal.append(s[any_failure[q] == 0])
+    normal = np.sort(np.concatenate(normal))[::-1]
+    return suspicion_limit, normal[int(FALSE_ALARM_LIMIT * len(normal))]
+
+def one_test(make_model, seed, fold, train, test):
+    assert not set(machine[train]) & set(machine[test])               # no machine is in both
+    model = train_model(make_model, train)
+    suspicion_limit, alarm_limit = make_limits(make_model, train, fold)
+    rows, score, sensors = inspect(model, test, suspicion_limit)
+    alarm, failed = score > alarm_limit, failure_2020[rows] == 1
+    return [seed, (alarm & failed).sum(), (alarm & ~failed).sum(), (~alarm & failed).sum(),
+            (~alarm & ~failed).sum(), sensors.sum()]
+
+def run_model(name, make_model):
+    tests = [(seed, fold, train, test) for seed in SPLIT_SEEDS for fold, (train, test) in enumerate(
+             StratifiedGroupKFold(5, shuffle=True, random_state=seed).split(np.zeros(N), any_failure, machine), 1)]
+    out = Parallel(n_jobs=-1)(delayed(one_test)(make_model, *t) for t in tests)
+    total = pd.DataFrame(out, columns=["seed", "TP", "FP", "FN", "TN", "used"]).groupby("seed").sum()
+    TP, FP, FN, TN, used = total.values.astype(float).T
+    ANSWERS[name] = {                                                 # average of the 5 repeats
+        "Recall (%)":      np.mean(100 * TP / (TP + FN)),
+        "Accuracy (%)":    np.mean(100 * (TP + TN) / (TP + FP + FN + TN)),
+        "Precision (%)":   np.mean(100 * TP / (TP + FP)),
+        "F1 Score (%)":    np.mean(100 * 2 * TP / (2 * TP + FP + FN)),
+        "False Alarm (%)": np.mean(100 * FP / (FP + TN)),
+        "Average Sensors": np.mean(used / (TP + FP + FN + TN))}
+    print(name, "finished")
+
+def fill(model):                 # these models cannot read blanks: fill the few blank old temperatures
+    return make_pipeline(SimpleImputer(strategy="median"), model)
+
+def fill_and_scale(model):       # KNN, SVM and Logistic Regression also need equal scales
+    return make_pipeline(SimpleImputer(strategy="median"), StandardScaler(), model)
+
+
+######################################################################
+# MODEL 1: XGBoost
+######################################################################
+def xgboost_model():
+    return XGBClassifier(n_estimators=100, max_depth=4, learning_rate=0.05, min_child_weight=2,
+                         subsample=0.8, colsample_bytree=0.8, n_jobs=1, random_state=1)
+
+run_model("XGBoost", xgboost_model)
+
+
+######################################################################
+# MODEL 2: Random Forest
+######################################################################
+def random_forest_model():
+    return fill(RandomForestClassifier(n_estimators=150, min_samples_leaf=5, n_jobs=1, random_state=1))
+
+run_model("Random Forest", random_forest_model)
+
+
+######################################################################
+# MODEL 3: LightGBM
+######################################################################
+def lightgbm_model():
+    return LGBMClassifier(n_estimators=100, learning_rate=0.05, num_leaves=15, min_child_samples=10,
+                          subsample=0.8, subsample_freq=1, colsample_bytree=0.8,
+                          n_jobs=1, random_state=1, verbose=-1)
+
+run_model("LightGBM", lightgbm_model)
+
+
+######################################################################
+# MODEL 4: Decision Tree
+######################################################################
+def decision_tree_model():
+    return fill(DecisionTreeClassifier(max_depth=6, min_samples_leaf=5, random_state=1))
+
+run_model("Decision Tree", decision_tree_model)
+
+
+######################################################################
+# MODEL 5: KNN
+######################################################################
+def knn_model():
+    return fill_and_scale(KNeighborsClassifier(n_neighbors=15, weights="distance"))
+
+run_model("KNN", knn_model)
+
+
+######################################################################
+# MODEL 6: SVM
+######################################################################
+def svm_model():
+    return fill_and_scale(SVC(C=10, gamma="scale", random_state=1))
+
+run_model("SVM", svm_model)
+
+
+######################################################################
+# MODEL 7: Logistic Regression
+######################################################################
+def logistic_regression_model():
+    return fill_and_scale(LogisticRegression(max_iter=1000))
+
+run_model("Logistic Regression", logistic_regression_model)
+
+
+######################################################################
+# MODEL 8: Ensemble (Stacking)
+######################################################################
+def stacking_model():
+    forest = fill(RandomForestClassifier(n_estimators=150, min_samples_leaf=2, n_jobs=1, random_state=1))
+    return StackingClassifier(
+        estimators=[("xgb", xgboost_model()), ("rf", forest), ("lgbm", lightgbm_model())],
+        final_estimator=LogisticRegression(max_iter=1000), stack_method="predict_proba")
+
+run_model("Ensemble (Stacking: XGB + RF + LGBM)", stacking_model)
+
+
+######################################################################
+# FINAL ANSWER: Comparison table
+######################################################################
+table = pd.DataFrame(ANSWERS).T.sort_values("F1 Score (%)", ascending=False)
+table.index.name = "Model"
+pd.options.display.float_format = "{:.2f}".format
+table
