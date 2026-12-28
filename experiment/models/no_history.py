@@ -2,9 +2,9 @@
 raw = Type, Air, Process, Speed, Torque, Wear.  gap = Type, Speed, Torque, Wear, Gap.  five = Type, Speed, Gap, Power, Strain.  usage: no_history.py SEEDS SETS MODELS(|) SHARES OUT.pkl JOBS"""
 import sys,os,pickle,multiprocessing as mp_
 H=os.path.dirname(os.path.abspath(__file__)); q={'__name__':'m','__file__':H+'/small_matrix.py'}; exec(open(H+'/small_matrix.py').read(),q); g=q['g']; np=g['np']; R=q['q']; ET=g['ExtraTreesClassifier']
-NAMES=dict(raw='TAPSQW',gap='TSQWD',five='TSDPX')
+NAMES=dict(raw='TApSQW',gap='TSQWD',five='TSDPX')
 def feat(names):
-    f=q['feat'](names); no=np.array([n in 'APWDX' for n in names])
+    f=q['feat'](names); no=np.array([n in 'ApWDX' for n in names])
     def h(r,full,l):
         X=f(r,True,l).astype(float)
         if not full: X[:,no]=np.nan
