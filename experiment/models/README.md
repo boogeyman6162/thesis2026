@@ -61,3 +61,6 @@ Bagged trees on the six original columns with all sensors, alarm limit set on th
 ## Main design with Air and Process as separate columns (`two_temps_pairs.py`, `results_two_temps_pairs.txt`, splits 121-125)
 Same model, two-step rule, limits and label as the main notebook; only the Gap column is replaced by Air and Process. Recall 79.40% against 85.05% with Gap, lower on all five seeds; most of the loss is heat failures (96.0 against 110.8 of 114 caught). Products of two columns cannot give a difference. If the model also subtracts every pair of columns automatically (`two_diff`), recall is 84.38% with the two temperatures still separate in the matrix.
 What each automatic step adds with the two temperatures separate: nothing 75.74% recall (`two_plain`), only products 79.40% (`two`), only subtractions 80.84% (`two_only_diff`), both 84.38% (`two_diff`).
+
+## Nine models with Air and Process as separate columns (`master_code/COLAB_2_temperatures_9_models.ipynb`, `results_2_temperatures_9_models.csv`)
+Every model gets the same six columns and the same automatic products and subtractions. The earlier settings of XGBoost, LightGBM, Random Forest and SVM were compared by F1 on splits 131-133 and the better one kept; the table is from splits 121-125. Random Forest (F1 80.64), Extra Trees (80.43) and the soft-voting ensemble (80.23) are practically equal.
