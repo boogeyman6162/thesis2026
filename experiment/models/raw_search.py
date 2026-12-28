@@ -8,9 +8,9 @@ def cols(rows,full,last):
     k=last>=0; l=np.maximum(last,0)
     if full: A,P,W=g['air'][rows],g['process'][rows],g['wear'][rows]
     else: A,P,W=np.where(k,g['air'][l],np.nan),np.where(k,g['process'][l],np.nan),g['wear_counted'][rows]
-    return dict(T=g['type_code'][rows],A=A,P=P,D=P-A,S=g['speed'][rows],Q=g['torque'][rows],W=W)
+    return dict(T=g['type_code'][rows],A=A,P=P,D=P-A,L=np.zeros(len(rows)) if full else np.where(k,rows-last,np.nan),C=g['wear_counted'][rows],W1=g['torque'][rows]*g['speed'][rows]*2*np.pi/60,X=g['torque'][rows]*W,S=g['speed'][rows],Q=g['torque'][rows],W=W)
 mk=lambda names:lambda r,f,l:(lambda c:np.column_stack([c[n] for n in names]))(cols(r,f,l))
-SETS={'raw':mk('TAPSQW'),'gap':mk('TDSQW'),'raw+gap':mk('TAPDSQW'),'mine':mine}
+SETS={'gap+age':mk('TDSQWL'),'gap+air':mk('TDSQWA'),'gap+count':mk('TDSQWC'),'gap+power':mk(['T','D','S','Q','W','W1']),'gap+strain':mk('TDSQWX'),'gap+power+strain':mk(['T','D','S','Q','W','W1','X']),'gap, strain for wear':mk('TDSQX'),'raw':mk('TAPSQW'),'gap':mk('TDSQW'),'raw+gap':mk('TAPDSQW'),'mine':mine}
 mlp=lambda h,a,n:(lambda:sc(g['MLPClassifier'](h,alpha=a,max_iter=n,learning_rate_init=.003,random_state=1)))
 B.update({'XGB 600 d6':lambda:xg(n_estimators=600,max_depth=6),'XGB 600 d4':lambda:xg(n_estimators=600),'XGB 300 d6 cost30':lambda:xg(n_estimators=300,max_depth=6,scale_pos_weight=30),
 'LGBM 1000':lambda:lg(n_estimators=1000,learning_rate=.03),'CatBoost 1000 d6':lambda:cb(iterations=1000,depth=6),
