@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1544" width="1000" height="1544"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#5b6b79"/></marker></defs>
+<style>text{font-family:"Liberation Sans",Arial,Helvetica,sans-serif}.t{font-size:28px;font-weight:700;text-anchor:middle;fill:#1b2733}.h{font-size:21px;font-weight:700}.b{font-size:18px;font-weight:700;text-anchor:middle}.s{font-size:17px;text-anchor:middle;fill:#4a5a68}.l{font-size:17px}</style>
+<rect width="1000" height="1544" fill="#fff"/><text x="500" y="42" class="t">Two-Step Machine Failure Detection Framework</text>
+<rect x="30" y="64" width="940" height="286" rx="12" fill="#f4f6f8"/><text x="48" y="95" class="h" fill="#1b2733">1. Data preparation</text>
+<rect x="60" y="110" width="410" height="94" rx="8" fill="#fff" stroke="#5b6b79" stroke-width="1.8"/>
+<text x="265.0" y="141.0" class="b" fill="#1b2733">AI4I 2020</text>
+<text x="265.0" y="164.0" class="s">Five sensor values, product type</text>
+<text x="265.0" y="186.0" class="s">Target: machine failure (1 or 0)</text>
+<rect x="530" y="110" width="410" height="94" rx="8" fill="#fff" stroke="#5b6b79" stroke-width="1.8"/>
+<text x="735.0" y="141.0" class="b" fill="#1b2733">AI4I-PMDI</text>
+<text x="735.0" y="164.0" class="s">Date and machine (history, splitting)</text>
+<text x="735.0" y="186.0" class="s">Failure type (only to find normal rows)</text>
+<rect x="230" y="244" width="540" height="82" rx="8" fill="#fff" stroke="#5b6b79" stroke-width="1.8"/>
+<text x="500.0" y="269.0" class="b" fill="#1b2733">Join by UDI, sort by machine and date</text>
+<text x="500.0" y="292.0" class="s">10,000 inspections from 120 machines</text>
+<text x="500.0" y="314.0" class="s">Split by machine: none is in both training and testing</text>
+<path d="M265 204L265 224L400 224L400 242" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M735 204L735 224L600 224L600 242" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="30" y="396" width="400" height="860" rx="12" fill="#e8f0fa"/><text x="48" y="427" class="h" fill="#1f5fa8">2. Training</text>
+<text x="412" y="427" class="l" style="text-anchor:end" fill="#4a5a68">about 96 machines</text>
+<path d="M330 326L330 364L230 364L230 394" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M670 326L670 364L715 364L715 394" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="55" y="449" width="350" height="116" rx="8" fill="#fff" stroke="#1f5fa8" stroke-width="1.8"/>
+<text x="230.0" y="480.0" class="b" fill="#1b2733">Write each inspection twice</text>
+<text x="230.0" y="503.0" class="s">Row 1: only Speed + Torque measured</text>
+<text x="230.0" y="525.0" class="s">Row 2: all 5 sensors measured</text>
+<text x="230.0" y="547.0" class="s">(about 16,000 rows)</text>
+<rect x="55" y="599" width="350" height="94" rx="8" fill="#fff" stroke="#1f5fa8" stroke-width="1.8"/>
+<text x="230.0" y="630.0" class="b" fill="#1b2733">6 features</text>
+<text x="230.0" y="653.0" class="s">Type, Speed, Torque, Wear,</text>
+<text x="230.0" y="675.0" class="s">Air temperature, Process temperature</text>
+<rect x="55" y="727" width="350" height="212" rx="8" fill="#fff" stroke="#1f5fa8" stroke-width="1.8"/>
+<text x="230" y="754" class="b" fill="#1b2733">Train one model</text>
+<rect x="67" y="768" width="157" height="66" rx="8" fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.8"/>
+<text x="145.5" y="796.0" class="b" fill="#1b2733">15 products</text>
+<text x="145.5" y="819.0" class="s">Torque × Wear, …</text>
+<rect x="236" y="768" width="157" height="66" rx="8" fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.8"/>
+<text x="314.5" y="796.0" class="b" fill="#1b2733">15 differences</text>
+<text x="314.5" y="819.0" class="s">Process − Air, …</text>
+<rect x="75" y="862" width="310" height="62" rx="8" fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.8"/>
+<text x="230.0" y="888.0" class="b" fill="#1b2733">Extra Trees</text>
+<text x="230.0" y="911.0" class="s">6 + 15 + 15 = 36 values → risk</text>
+<path d="M145 834L145 860" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M315 834L315 860" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="55" y="973" width="350" height="160" rx="8" fill="#fff" stroke="#1f5fa8" stroke-width="1.8"/>
+<text x="230.0" y="1004.0" class="b" fill="#1b2733">Learn two limits</text>
+<text x="230.0" y="1027.0" class="s">Suspicion limit:</text>
+<text x="230.0" y="1049.0" class="s">riskiest 10% of step-1 scores</text>
+<text x="230.0" y="1071.0" class="s">Alarm limit:</text>
+<text x="230.0" y="1093.0" class="s">1% false alarms on normal rows</text>
+<text x="230.0" y="1115.0" class="s">(training machines only)</text>
+<rect x="55" y="1167" width="350" height="62" rx="8" fill="#d3e3f6" stroke="#1f5fa8" stroke-width="1.8"/>
+<text x="230.0" y="1204.0" class="b" fill="#1f5fa8">Trained model + two limits</text>
+<path d="M230 565L230 597" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M230 693L230 725" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M230 939L230 971" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M230 1133L230 1165" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="460" y="396" width="510" height="1118" rx="12" fill="#e6f4ec"/><text x="478" y="427" class="h" fill="#23744a">3. Testing</text>
+<text x="952" y="427" class="l" style="text-anchor:end" fill="#4a5a68">about 24 unseen machines</text>
+<rect x="485" y="449" width="460" height="72" rx="8" fill="#fff" stroke="#23744a" stroke-width="1.8"/>
+<text x="715.0" y="480.0" class="b" fill="#1b2733">First inspection of each machine</text>
+<text x="715.0" y="503.0" class="s">Measure all 5 sensors to start the history (not scored)</text>
+<rect x="485" y="563" width="310" height="116" rx="8" fill="#fff" stroke="#23744a" stroke-width="1.8"/>
+<text x="640.0" y="594.0" class="b" fill="#1b2733">Step 1: measure 2 sensors</text>
+<text x="640.0" y="617.0" class="s">Speed + Torque</text>
+<text x="640.0" y="639.0" class="s">From history: last Air, last Process,</text>
+<text x="640.0" y="661.0" class="s">counted tool wear</text>
+<rect x="485" y="721" width="310" height="50" rx="8" fill="#fff" stroke="#23744a" stroke-width="1.8"/>
+<text x="640.0" y="752.0" class="b" fill="#1b2733">Trained model gives risk</text>
+<path d="M640 813.0L790.0 868L640 923.0L490.0 868Z" fill="#fdf3dc" stroke="#8a5a00" stroke-width="1.8"/>
+<text x="640" y="863.5" class="b" fill="#1b2733">Risk &gt;</text>
+<text x="640" y="884.5" class="b" fill="#1b2733">suspicion limit?</text>
+<rect x="485" y="979" width="310" height="94" rx="8" fill="#fff" stroke="#23744a" stroke-width="1.8"/>
+<text x="640.0" y="1010.0" class="b" fill="#1b2733">Step 2: measure 3 more</text>
+<text x="640.0" y="1033.0" class="s">Air, process, tool wear</text>
+<text x="640.0" y="1055.0" class="s">Save new temperatures in history</text>
+<rect x="485" y="1115" width="310" height="50" rx="8" fill="#fff" stroke="#23744a" stroke-width="1.8"/>
+<text x="640.0" y="1146.0" class="b" fill="#1b2733">Same model gives risk again</text>
+<path d="M640 1207.0L790.0 1262L640 1317.0L490.0 1262Z" fill="#fdf3dc" stroke="#8a5a00" stroke-width="1.8"/>
+<text x="640" y="1257.5" class="b" fill="#1b2733">Risk &gt;</text>
+<text x="640" y="1278.5" class="b" fill="#1b2733">alarm limit?</text>
+<rect x="485" y="1373" width="310" height="62" rx="8" fill="#fbeae8" stroke="#b3372b" stroke-width="1.8"/>
+<text x="640.0" y="1410.0" class="b" fill="#b3372b">FAILURE ALARM</text>
+<rect x="835" y="1022" width="115" height="86" rx="8" fill="#cfe9da" stroke="#23744a" stroke-width="1.8"/>
+<text x="892.5" y="1071.0" class="b" fill="#23744a">NORMAL</text>
+<path d="M640 521L640 561" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M640 679L640 719" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M640 771L640 811" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M640 923L640 977" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M640 1073L640 1113" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M640 1165L640 1205" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M640 1317L640 1371" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M790 868L892 868L892 1020" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M790 1262L892 1262L892 1110" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="798" y="856" class="l" style="text-anchor:start" fill="#1b2733">No (about 90%)</text>
+<text x="652" y="956" class="l" style="text-anchor:start" fill="#1b2733">Yes (about 10%)</text>
+<text x="800" y="1286" class="l" style="text-anchor:start" fill="#1b2733">No</text>
+<text x="652" y="1350" class="l" style="text-anchor:start" fill="#1b2733">Yes</text>
+<text x="715" y="1479" class="l" style="text-anchor:middle" fill="#4a5a68">Then repeat for the next inspection of the machine</text>
+<path d="M405 1198L445 1198L445 746L483 746" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)" stroke-dasharray="7 5"/>
+<rect x="30" y="1284" width="400" height="230" rx="12" fill="#fdf3dc"/><text x="48" y="1315" class="h" fill="#8a5a00">4. Evaluation</text>
+<rect x="55" y="1330" width="350" height="160" rx="8" fill="#fff" stroke="#8a5a00" stroke-width="1.8"/>
+<text x="230.0" y="1361.0" class="b" fill="#1b2733">Check every decision</text>
+<text x="230.0" y="1384.0" class="s">5 folds × 5 repeats = 25 tests</text>
+<text x="230.0" y="1406.0" class="s">Recall, accuracy, precision, F1,</text>
+<text x="230.0" y="1428.0" class="s">false alarms, average sensors used</text>
+<text x="230.0" y="1450.0" class="s">Compare: all 5 sensors always,</text>
+<text x="230.0" y="1472.0" class="s">AI4I 2020 paper (reference)</text>
+<path d="M460 1410L407 1410" fill="none" stroke="#5b6b79" stroke-width="2.2" marker-end="url(#a)"/></svg>
