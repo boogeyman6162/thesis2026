@@ -40,3 +40,8 @@ Step 1 sees only Type, Speed and Torque; everything that needs an unmeasured sen
 
 ## Other methods without products (`gap_methods.py`, `results_gap_methods_screen.txt`, `results_gap_methods_final.txt`)
 Type, Speed, Torque, Wear, Gap with history. One Extra Trees model per failure cause gives 82.58% recall against 82.22% for one model (splits 121-125) and 82.70% against 81.98% (141-145); the F1 differences are not certain. One model per step, more trees, more training views and more follow-up do not help clearly.
+
+## Best version without products (`gap_direction.py`, `results_gap_direction_screen.txt`, `results_gap_direction_final.txt`)
+Type, Speed, Torque, Wear, Gap with history. For each failure cause (heat, power high, power low, overstrain, tool wear) one Extra Trees and one SVM (degree-2 polynomial kernel); the two risks are averaged. Chosen on splits 131-133.
+Recall 84.38% / 84.26%, accuracy 98.63% / 98.64%, 2.29 sensors on splits 121-125 / 141-145. One Extra Trees model: 82.22% / 81.98%. F1 gain +1.77 [0.20, 3.59] and +1.90 [0.38, 3.71].
+The degree-2 kernel combines columns in pairs inside the SVM, so the model can learn products itself; no product column is given. Telling the trees only the direction of each column did not help.

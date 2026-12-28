@@ -1,0 +1,14 @@
+splits [121, 122, 123, 124, 125]
+                                                                  Model  Recall  Accuracy  Precision     F1  Caught of 333  Wrong alarms  Average sensors  F1 sd F1 minus ET (now) (95% CI)
+1                  Vote: ET 5 causes + SVM poly2 | follow 0.1 | views 1   84.38     98.63      77.17  80.61          281.0          83.2             2.29   0.52      +1.77 [+0.20, +3.59]
+2  Vote: ET 5 causes + SVM poly2 + XGB direction | follow 0.1 | views 1   84.14     98.58      76.23  79.99          280.2          87.4             2.30   0.66      +1.15 [-0.24, +2.66]
+3                      ET 5 causes, no direction | follow 0.1 | views 1   82.64     98.53      75.99  79.18          275.2          87.0             2.29   0.69      +0.33 [-0.85, +1.59]
+4                                       ET (now) | follow 0.1 | views 1   82.22     98.51      75.75  78.84          273.8          87.8             2.29   0.94      +0.00 [+0.00, +0.00]
+splits [141, 142, 143, 144, 145]
+                                                  Model  Recall  Accuracy  Precision     F1  Caught of 333  Wrong alarms  Average sensors  F1 sd F1 minus ET (now) (95% CI)
+1  Vote: ET 5 causes + SVM poly2 | follow 0.1 | views 1   84.26     98.64      77.47  80.71          280.6          81.8             2.29   0.65      +1.90 [+0.38, +3.71]
+2                       ET (now) | follow 0.1 | views 1   81.98     98.51      75.91  78.81          273.0          87.0             2.29   1.02      +0.00 [+0.00, +0.00]
+all five sensors every time (sensor count is 5):
+splits [121, 122, 123, 124, 125]
+                                                  Model  Recall  Accuracy  Precision     F1  Caught of 333  Wrong alarms  Average sensors  F1 sd F1 minus ET (now) (95% CI)
+1  Vote: ET 5 causes + SVM poly2 | follow 0.1 | views 1   84.02     98.64      77.54  80.64          279.8          81.2             2.29    0.7      +0.00 [+0.00, +0.00]
