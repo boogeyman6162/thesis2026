@@ -1,0 +1,10 @@
+splits [121, 122, 123, 124, 125]
+                        Model  Recall  Accuracy  Precision     F1  Caught of 333  Wrong alarms  Average sensors  F1 sd F1 minus current label (95% CI)
+1        2020 Machine failure   82.10     98.53      76.16  79.02          273.4          85.6             2.29   0.55      +0.17 [-0.34, +0.77]
+2  PMDI, 4 known causes (now)   82.22     98.51      75.75  78.84          273.8          87.8             2.29   0.94      +0.00 [+0.00, +0.00]
+3          PMDI, all failures   81.56     98.47      75.14  78.21          271.6          90.0             2.29   1.25      -0.63 [-1.44, +0.13]
+splits [141, 142, 143, 144, 145]
+                        Model  Recall  Accuracy  Precision     F1  Caught of 333  Wrong alarms  Average sensors  F1 sd F1 minus current label (95% CI)
+1  PMDI, 4 known causes (now)   81.98     98.51      75.91  78.81          273.0          87.0             2.29   1.02      +0.00 [+0.00, +0.00]
+2        2020 Machine failure   81.74     98.51      75.97  78.73          272.2          86.4             2.29   0.71      -0.08 [-0.71, +0.55]
+3          PMDI, all failures   82.10     98.45      74.53  78.12          273.4          93.6             2.29   0.78      -0.68 [-1.62, +0.22]
