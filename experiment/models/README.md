@@ -19,3 +19,8 @@ The order changes with the splits: on 141-145 the voting of all 6 tree models wa
 Two-step sensing with the original AI4I columns, or with the Process-Air gap in place of the two temperatures. Models and settings were chosen on splits 131-133 and measured once on 121-125.
 At the 1% limit, Extra Trees: original columns 76.10% recall, gap 82.34%. With all five sensors always measured: 75.98% and 82.28%. So the two-step rule loses no recall in either case.
 At the 2% limit the gap version reaches 84.56% recall, with 97.59% accuracy and about 187 wrong alarms.
+
+## One easy extra feature (`easy_features.py`, `results_easy_features_screen.txt`, `results_easy_features_final.txt`)
+Type, Speed, Torque, Wear, Gap plus Power (torque x speed), Extra Trees, two-step sensing, 1% limit: recall 85.05% / 85.05%, accuracy 98.62% / 98.56% on splits 121-125 / 141-145.
+The earlier 6 features with XGBoost: 84.50% / 84.44%. The difference is within its interval, so the two are practically equal. Chosen on splits 131-133.
+Adding torque x wear as a seventh feature: 85.89% / 85.77%.
