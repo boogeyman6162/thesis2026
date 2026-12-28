@@ -1,0 +1,211 @@
+# ===== BLOCK 1: library ar data =====
+!pip install -q scikit-learn==1.6.1
+
+import os
+os.environ["PYTHONWARNINGS"] = "ignore"   # faltu warning off
+import numpy as np
+import pandas as pd
+from joblib import Parallel, delayed
+from sklearn.model_selection import StratifiedGroupKFold
+from sklearn.pipeline import make_pipeline
+from sklearn.impute import SimpleImputer
+
+# csv na thakle upload korte bolbe (2 ta file)
+if not (os.path.exists("ai4i2020.csv") and os.path.exists("AI4I-PMDI.csv")):
+    from google.colab import files
+    files.upload()
+
+df1 = pd.read_csv("ai4i2020.csv", encoding="utf-8-sig")
+df2 = pd.read_csv("AI4I-PMDI.csv", encoding="utf-8-sig")
+
+# UDI diye 2 ta dataset jora dilam
+df = df1.merge(df2[["UDI", "Date", "System", "Diagnostic"]], on="UDI")
+
+# machine ar date onujayi sajalam
+df["Date"] = pd.to_datetime(df["Date"], dayfirst=True)
+df = df.sort_values(["System", "Date", "UDI"]).reset_index(drop=True)
+
+n = len(df)
+machine = df["System"].values
+visit = df.groupby("System").cumcount().values   # 0 mane machine er prothom inspection
+
+air = df["Air temperature [K]"].values.astype(float)
+process = df["Process temperature [K]"].values.astype(float)
+speed = df["Rotational speed [rpm]"].values.astype(float)
+torque = df["Torque [Nm]"].values.astype(float)
+wear = df["Tool wear [min]"].values.astype(float)
+ptype = df["Type"].map({"L": 0, "M": 1, "H": 2}).values.astype(float)
+
+# wear na mepe gune ber kora: L=2, M=3, H=5 minute
+minute = df["Type"].map({"L": 2, "M": 3, "H": 5})
+wear_count = (minute.groupby(df["System"]).cumsum() - minute).values.astype(float)
+
+# model ei 4 ta failure shikhbe
+causes = ["Heat Dissipation Failure", "Power Failure", "Overstrain Failure", "Tool Wear Failure"]
+target = df["Diagnostic"].isin(causes).astype(int).values
+any_fail = (df["Diagnostic"] != "No failure").astype(int).values
+real_fail = df["Machine failure"].values         # final result ei label diye mapbo
+
+print("Total row:", n, " Machine:", len(set(machine)))
+
+
+# ===== BLOCK 2: 5 ta feature (kono gun nai) =====
+# Type, Speed, Torque, Wear, Gap
+# full=False -> shudhu speed ar torque mapa hoise
+# full=True  -> 5 ta sensor e mapa hoise
+# last -> temperature sesh kobe mapa hoisilo (row number, -1 mane kokhono na)
+def get_features(rows, full, last):
+    if full:
+        gap = process[rows] - air[rows]          # ekhon mapa
+        w = wear[rows]
+    else:
+        gap = np.where(last >= 0, process[last] - air[last], np.nan)   # sesh bar mapa gap
+        w = wear_count[rows]                     # gona wear
+    return np.column_stack([ptype[rows], speed[rows], torque[rows], w, gap])
+
+# training er jonno purano temperature banalam
+# random 15% row + protita machine er prothom row te temperature mapa dhorlam
+mapa = (np.random.default_rng(1).random(n) < 0.15) | (visit == 0)
+train_last = np.full(n, -1)
+latest = -1
+for i in range(n):
+    if visit[i] > 0:
+        train_last[i] = latest                   # shudhu ager row dekhi
+    if mapa[i]:
+        latest = i
+
+
+# ===== BLOCK 3: train ar two-step inspection =====
+def train(make_model, rows):
+    # protita inspection 2 bar dekhai: 2 sensor diye, abar 5 sensor diye
+    x1 = get_features(rows, False, train_last[rows])
+    x2 = get_features(rows, True, train_last[rows])
+    X = np.vstack([x1, x2])
+    y = np.concatenate([target[rows], target[rows]])
+
+    model = make_model()
+    return model.fit(X, y)
+
+def get_risk(model, X):
+    return model.predict_proba(X)[:, 1]          # failure er risk
+
+def inspect(model, rows, limit1):
+    rows = np.sort(rows)
+    rows = rows[visit[rows] > 0]                 # prothom inspection e sob mapa, tai score e dhori na
+    m = machine[rows]
+    idx = np.arange(len(rows))
+    last = rows - visit[rows]                    # shurute prothom inspection er temperature
+
+    # step 1: shudhu speed + torque
+    risk = get_risk(model, get_features(rows, False, last))
+    sensor = np.full(len(rows), 2)
+    if limit1 is None:
+        return rows, risk, sensor
+
+    # step 2: risk beshi hole baki 3 ta sensor o mapi
+    risk_full = get_risk(model, get_features(rows, True, last))
+    baki = np.ones(len(rows), bool)
+    while True:
+        risky = np.where(baki & (risk > limit1))[0]
+        if len(risky) == 0:
+            break
+        # protita machine er porer risky row ta nilam
+        first = risky[np.unique(m[risky], return_index=True)[1]]
+        update = np.zeros(len(rows), bool)
+        for k in first:
+            same = m == m[k]
+            baki[same & (idx <= k)] = False
+            last[same & (idx > k)] = rows[k]     # porer row gula notun temperature pabe
+            update |= same & (idx > k)
+        if update.any():
+            risk[update] = get_risk(model, get_features(rows[update], False, last[update]))
+        risk[first] = risk_full[first]
+        sensor[first] = 5
+    return rows, risk, sensor
+
+
+# ===== BLOCK 4: limit thik kora ar test =====
+# 2 ta limit shudhu train machine theke ber kori, test machine dekhi na
+def find_limits(make_model, tr, fold):
+    kf = StratifiedGroupKFold(4, shuffle=True, random_state=3000 + fold)
+    parts = []
+    for a, b in kf.split(tr, any_fail[tr], machine[tr]):
+        parts.append((train(make_model, tr[a]), tr[b]))
+
+    # limit 1: sobcheye risky 10% e baki sensor mapbo
+    step1 = np.concatenate([inspect(mod, r, None)[1] for mod, r in parts])
+    limit1 = np.quantile(step1, 0.90)
+
+    # limit 2: normal er moddhe 1% er beshi jeno vul alarm na hoy
+    normal = []
+    for mod, r in parts:
+        q, risk, _ = inspect(mod, r, limit1)
+        normal.extend(risk[any_fail[q] == 0])
+    normal = sorted(normal, reverse=True)
+    limit2 = normal[int(0.01 * len(normal))]
+    return limit1, limit2
+
+def one_test(make_model, seed, fold, tr, te):
+    model = train(make_model, tr)
+    limit1, limit2 = find_limits(make_model, tr, fold)
+    rows, risk, sensor = inspect(model, te, limit1)
+    alarm = risk > limit2
+    fail = real_fail[rows] == 1
+    return [seed, sum(alarm & fail), sum(alarm & ~fail), sum(~alarm & fail), sum(~alarm & ~fail), sum(sensor)]
+
+all_results = {}      # sob model er result ekhane joma hobe
+
+def run(name, make_model):
+    # 5 fold x 5 bar = 25 ta test, test er machine train e thake na
+    jobs = []
+    for seed in [121, 122, 123, 124, 125]:
+        kf = StratifiedGroupKFold(5, shuffle=True, random_state=seed)
+        for fold, (tr, te) in enumerate(kf.split(np.zeros(n), any_fail, machine), 1):
+            jobs.append(delayed(one_test)(make_model, seed, fold, tr, te))
+    out = pd.DataFrame(Parallel(n_jobs=-1)(jobs), columns=["seed", "TP", "FP", "FN", "TN", "sensor"])
+    r = out.groupby("seed").sum()
+    total = r.TP + r.FP + r.FN + r.TN
+
+    # 5 bar er average
+    recall = (100 * r.TP / (r.TP + r.FN)).mean()
+    accuracy = (100 * (r.TP + r.TN) / total).mean()
+    precision = (100 * r.TP / (r.TP + r.FP)).mean()
+    f1 = (100 * 2 * r.TP / (2 * r.TP + r.FP + r.FN)).mean()
+    false_alarm = (100 * r.FP / (r.FP + r.TN)).mean()
+    avg_sensor = (r.sensor / total).mean()
+
+    # last er comparison table er jonno joma rakhlam
+    all_results[name] = {"Recall (%)": recall, "Accuracy (%)": accuracy, "Precision (%)": precision,
+                         "F1 Score (%)": f1, "False Alarm (%)": false_alarm, "Average Sensor": avg_sensor}
+
+    print(f"________ RESULT: {name} ________")
+    print(f"Recall          : {recall:.2f} %")
+    print(f"Accuracy        : {accuracy:.2f} %")
+    print(f"False alarm     : {false_alarm:.2f} %")
+    print(f"Precision       : {precision:.2f} %")
+    print(f"F1 score        : {f1:.2f} %")
+    print(f"Sensor use      : {avg_sensor:.2f} out of 5")
+    print(f"Failures caught : {r.TP.mean():.1f} out of {(r.TP + r.FN).mean():.0f}")
+    print(f"Wrong alarms    : {r.FP.mean():.1f}")
+
+
+# ===== BLOCK 5: Extra Trees (amar main model) =====
+from sklearn.ensemble import ExtraTreesClassifier
+
+def et_model():
+    # 150 ta tree alada alada shikhe, pore average. olpo faka ghor median diye vora
+    return make_pipeline(SimpleImputer(strategy="median"),
+                         ExtraTreesClassifier(n_estimators=150, min_samples_leaf=2, max_features=None,
+                                              n_jobs=1, random_state=1))
+
+run("Extra Trees", et_model)
+
+
+# ===== BLOCK 6: training matrix dekha =====
+show = np.where(df["UDI"].isin([9026, 8027]))[0]
+cols = ["Type", "Speed", "Torque", "Wear", "Gap"]
+m1 = pd.DataFrame(get_features(show, False, train_last[show]), columns=cols).assign(Step=1)
+m2 = pd.DataFrame(get_features(show, True, train_last[show]), columns=cols).assign(Step=2)
+for m in (m1, m2):
+    m["UDI"], m["Target"] = df["UDI"].values[show], target[show]
+pd.concat([m1, m2]).sort_values(["UDI", "Step"])[["UDI", "Step"] + cols + ["Target"]].round(2)
