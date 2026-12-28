@@ -24,3 +24,5 @@ At the 2% limit the gap version reaches 84.56% recall, with 97.59% accuracy and 
 Type, Speed, Torque, Wear, Gap plus Power (torque x speed), Extra Trees, two-step sensing, 1% limit: recall 85.05% / 85.05%, accuracy 98.62% / 98.56% on splits 121-125 / 141-145.
 The earlier 6 features with XGBoost: 84.50% / 84.44%. The difference is within its interval, so the two are practically equal. Chosen on splits 131-133.
 Adding torque x wear as a seventh feature: 85.89% / 85.77%.
+
+Temp_age instead of Power (`results_gap_age_final.txt`): recall 81.80% / 82.34%, accuracy 98.53% / 98.54%, 2.22 sensors. No recall gain over the 5-feature gap version (82.34% / 82.10%).
