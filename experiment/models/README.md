@@ -57,3 +57,6 @@ A tool-life rule and monotone XGBoost were also tried on 131-133 and did not hel
 
 ## The paper's model rebuilt (`baseline_rebuild.py`)
 Bagged trees on the six original columns with all sensors, alarm limit set on the test rows so that false alarms equal the paper's 1.25%: recall 79.2% with random folds, 74.2% on unseen machines. The paper's 86.7% was not reproduced; it gives no code or model settings.
+
+## Main design with Air and Process as separate columns (`two_temps_pairs.py`, `results_two_temps_pairs.txt`, splits 121-125)
+Same model, two-step rule, limits and label as the main notebook; only the Gap column is replaced by Air and Process. Recall 79.40% against 85.05% with Gap, lower on all five seeds; most of the loss is heat failures (96.0 against 110.8 of 114 caught). Products of two columns cannot give a difference. If the model also subtracts every pair of columns automatically (`two_diff`), recall is 84.38% with the two temperatures still separate in the matrix.

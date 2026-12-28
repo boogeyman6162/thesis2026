@@ -1,0 +1,4 @@
+gap seeds 121-125: recall 85.05 acc 98.65 prec 77.15 F1 80.90 false alarm 0.88 wrong 84.0 caught 283.2/333 sensors 2.29 | HDF 110.8/114 OSF 97.8/98 PWF 89.6/90 TWF 9.0/46 | recall per seed 85.3 85.0 84.7 85.3 85.0
+two seeds 121-125: recall 79.40 acc 98.42 prec 75.23 F1 77.23 false alarm 0.92 wrong 87.4 caught 264.4/333 sensors 2.29 | HDF 96.0/114 OSF 98.0/98 PWF 87.0/90 TWF 7.4/46 | recall per seed 81.1 80.5 78.1 80.5 76.9
+two all5 seeds 121-125: recall 78.68 acc 98.45 prec 76.17 F1 77.39 false alarm 0.86 wrong 82.0 caught 262.0/333 sensors 5.00 | HDF 94.2/114 OSF 98.0/98 PWF 86.4/90 TWF 7.4/46 | recall per seed 81.1 80.2 76.9 79.6 75.7
+two_diff seeds 121-125: recall 84.38 acc 98.62 prec 76.83 F1 80.43 false alarm 0.89 wrong 84.8 caught 281.0/333 sensors 2.29 | HDF 112.2/114 OSF 97.8/98 PWF 87.2/90 TWF 7.8/46 | recall per seed 84.7 84.4 84.1 84.7 84.1
