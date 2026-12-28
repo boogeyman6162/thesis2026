@@ -1,0 +1,26 @@
+failures explained 333 | SHAP sum check, largest error 0.0
+
+SHAP on the 6 matrix columns, mean |value|
+         all (333)  HDF (114)  PWF (90)  OSF (98)  TWF (46)
+Type         0.025      0.009     0.008     0.065     0.014
+Speed        0.119      0.215     0.125     0.040     0.023
+Torque       0.372      0.196     0.719     0.492     0.096
+Wear         0.108      0.026     0.020     0.289     0.122
+Air          0.115      0.289     0.024     0.035     0.022
+Process      0.032      0.053     0.020     0.024     0.016
+
+SHAP on the 9 values inside the model, mean |value|
+              all (333)  HDF (114)  PWF (90)  OSF (98)  TWF (46)
+Type              0.028      0.008     0.012     0.076     0.018
+Speed             0.114      0.218     0.123     0.026     0.015
+Torque            0.115      0.093     0.253     0.087     0.019
+Wear              0.038      0.010     0.008     0.090     0.066
+Air               0.022      0.054     0.005     0.007     0.007
+Process           0.006      0.011     0.003     0.004     0.004
+Process-Air       0.115      0.313     0.015     0.019     0.014
+Torque*Speed      0.126      0.025     0.415     0.063     0.016
+Torque*Wear       0.163      0.031     0.056     0.523     0.053
+
+LIME on 30 failures: fit R2 mean 0.19, range 0.04-0.24; same top column as SHAP in 19 of 30
+UDI 8027 SHAP on 6 columns: {'Type': 0.067, 'Speed': -0.011, 'Torque': 0.202, 'Wear': 0.447, 'Air': 0.0, 'Process': 0.013}
+UDI 8027 SHAP on 9 values: {'Type': 0.08, 'Speed': 0.009, 'Torque': 0.017, 'Wear': 0.133, 'Air': -0.012, 'Process': 0.0, 'Process-Air': 0.01, 'Torque*Speed': 0.002, 'Torque*Wear': 0.493}
