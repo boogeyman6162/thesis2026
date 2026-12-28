@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><style>
+@font-face{font-family:HS;src:url(fonts/hs400.ttf);font-weight:400}@font-face{font-family:HS;src:url(fonts/hs600.ttf);font-weight:600}@font-face{font-family:HS;src:url(fonts/hs700.ttf);font-weight:700}
+*{box-sizing:border-box;margin:0}body{width:1080px;background:#fff;font:400 23px/1.4 HS;color:#1c2733;padding:44px 48px 36px}
+h1{font-size:40px;font-weight:700;line-height:1.25}section{border-top:2px solid #d5dce3;padding:24px 0 26px;margin-top:18px}h2{font-size:30px;font-weight:700;margin-bottom:4px}p.s{color:#51606e;margin-bottom:18px}
+.f{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.f div,.p div{border:2.5px solid #2563a8;border-radius:10px;text-align:center;padding:10px 6px;color:#51606e;font-size:20px}
+.f b,.p b{display:block;font-size:30px;line-height:1.2;color:#1c2733}
+.p{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:12px}.p div{border-color:#b9c5d1}.p .k{border-color:#d99a1c;background:#fff8e8}
+.a{display:flex;align-items:center;gap:16px;margin:12px 0;font-weight:600;font-size:23px}.a svg{flex:none;margin-left:24px}
+.t{display:grid;grid-template-columns:repeat(30,1fr);gap:7px 9px;padding:18px;border:2.5px solid #b9c5d1;border-radius:10px}.t i{height:20px;border-radius:50%;width:20px;background:#c3ccd5}.t i.x{background:#b8372d}
+.k2{display:flex;gap:34px;margin-top:10px;font-size:21px}.k2 i{display:inline-block;width:18px;height:18px;border-radius:50%;margin-right:9px;vertical-align:-2px}
+.r{background:#1c2733;color:#fff;border-radius:10px;text-align:center;font-size:27px;font-weight:700;padding:14px}
+.g{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(5,auto);gap:0 18px}.c{display:grid;grid-row:1/6;grid-template-rows:subgrid;border:2px solid #b9c5d1;border-radius:12px;overflow:hidden;font-size:20px}
+.c>div{padding:14px 16px;border-top:2px solid #e3e8ed}.c>div:first-child{border:0;background:#eef2f6}.c h3{font-size:24px;font-weight:700}.c b{font-weight:700}.c .n{font-size:30px;font-weight:700;line-height:1.25}.c .st{color:#1f6f63;font-weight:700;font-size:21px}
+.off{background:#f7f9fa;color:#6b7885}.c .o{color:#fff;text-align:center;font-weight:700;font-size:27px;border:0}.ok{background:#3f7f4f}.bad{background:#b8372d}.u{color:#51606e}
+.note{font-size:19px;color:#51606e;margin-top:16px}
+</style></head><body>
+<h1>Model কীভাবে কাজ করে</h1><p class="u">মেশিন 94-এর আসল ৩টা inspection দিয়ে। এই মেশিনটা model আগে কখনো দেখেনি।</p>
+<section><h2>১. Model-এর ভেতরে</h2><p class="s">UDI 8027, ৫টা sensor মাপার পর</p>
+<div class="f"><div>Type<b>0 (L)</b></div><div>Speed<b>1399</b></div><div>Torque<b>50.2</b></div><div>Wear<b>222</b></div><div>Gap<b>11.2</b></div></div>
+<div class="a"><svg width="24" height="40"><path d="M12 0V28" stroke="#51606e" stroke-width="3"/><path d="M2 25L12 39L22 25Z" fill="#51606e"/></svg>প্রতি দুইটা গুণ করে আরও ১০টা সংখ্যা বানায়</div>
+<div class="p"><div class="k">Torque × Wear<b>11,144</b></div><div>Speed × Torque<b>70,230</b></div><div>আরও<b>৮টা জোড়া</b></div></div>
+<div class="a"><svg width="24" height="40"><path d="M12 0V28" stroke="#51606e" stroke-width="3"/><path d="M2 25L12 39L22 25Z" fill="#51606e"/></svg>১৫০টা tree এই ১৫টা সংখ্যা দেখে আলাদা আলাদা মত দেয়</div>
+<div class="t" id="t"></div><div class="k2"><span><i style="background:#b8372d"></i>১১৮টা বলে failure</span><span><i style="background:#c3ccd5"></i>৩২টা বলে না, বা নিশ্চিত না</span></div>
+<div class="a"><svg width="24" height="40"><path d="M12 0V28" stroke="#51606e" stroke-width="3"/><path d="M2 25L12 39L22 25Z" fill="#51606e"/></svg>সবার মতের গড় নেয়</div>
+<div class="r">ঝুঁকি = 0.817</div></section>
+<section><h2>২. দুই ধাপে সিদ্ধান্ত</h2><p class="s">দুই ধাপেই উপরের একই model চলে।</p><div class="g">
+<div class="c"><div><h3>UDI 8028</h3><span class="u">Type L</span></div><div><span class="st">ধাপ ১: ২টা sensor</span><br>Speed 1425, Torque 44.9<br>গোনা Wear 224, পুরনো Gap 11.2</div><div>ঝুঁকি<div class="n">0.024</div>0.042-এর নিচে<br><b>সন্দেহ নেই, এখানেই শেষ</b></div><div class="off">ধাপ ২ লাগেনি</div><div class="o ok">NORMAL<br>২টা sensor</div></div>
+<div class="c"><div><h3>UDI 8026</h3><span class="u">Type M</span></div><div><span class="st">ধাপ ১: ২টা sensor</span><br>Speed 1422, Torque 50.7<br>গোনা Wear 221, পুরনো Gap 11.2</div><div>ঝুঁকি<div class="n">0.098</div>0.042-এর উপরে<br><b>সন্দেহ, বাকি ৩টা মাপো</b></div><div><span class="st">ধাপ ২: ৫টা sensor</span><br>Wear 219, Gap 11.2<br>ঝুঁকি<div class="n">0.076</div>0.249-এর নিচে</div><div class="o ok">NORMAL<br>৫টা sensor</div></div>
+<div class="c"><div><h3>UDI 8027</h3><span class="u">Type L</span></div><div><span class="st">ধাপ ১: ২টা sensor</span><br>Speed 1399, Torque 50.2<br>গোনা Wear 219, পুরনো Gap 11.1</div><div>ঝুঁকি<div class="n">0.253</div>0.042-এর উপরে<br><b>সন্দেহ, বাকি ৩টা মাপো</b></div><div><span class="st">ধাপ ২: ৫টা sensor</span><br>Wear 222, Gap 11.2<br>ঝুঁকি<div class="n">0.817</div>0.249-এর উপরে</div><div class="o bad">FAILURE<br>৫টা sensor</div></div>
+</div><p class="note">তিনটাই আসল উত্তরের সাথে মিলেছে। সন্দেহের সীমা 0.042 আর alarm-এর সীমা 0.249 শেখা হয়েছে শুধু train মেশিন থেকে। এগুলো ২৫টা পরীক্ষার একটার সীমা, অন্য পরীক্ষায় একটু আলাদা হয়।</p></section>
+<script>document.getElementById('t').innerHTML=Array.from({length:150},(_,i)=>`<i${i<118?' class="x"':''}></i>`).join('')</script></body></html>
