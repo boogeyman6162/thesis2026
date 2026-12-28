@@ -1,0 +1,28 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# ager 6 ta feature er result (25 ta test er average)
+table = pd.DataFrame({
+    "Recall (%)":    [84.08, 84.50, 84.02, 84.50, 78.26, 61.68, 51.77, 28.05],
+    "Precision (%)": [77.11, 76.39, 76.14, 74.41, 77.76, 65.04, 68.62, 48.79],
+    "F1 Score (%)":  [80.44, 80.23, 79.88, 79.13, 77.57, 63.30, 58.69, 35.62],
+}, index=["Ensemble", "XGBoost", "Random Forest", "LightGBM",
+          "Decision Tree", "KNN", "SVM", "Logistic Regression"])
+
+# F1 score onujayi sajano, sobcheye valo ta upore
+show = table.sort_values("F1 Score (%)")
+fig, axes = plt.subplots(1, 3, figsize=(13, 4.8), sharey=True)
+for ax, col in zip(axes, ["Recall (%)", "Precision (%)", "F1 Score (%)"]):
+    ax.barh(show.index, show[col], height=0.6, color="#2a78d6")
+    for i, v in enumerate(show[col]):
+        ax.text(v + 1.5, i, f"{v:.1f}", va="center", fontsize=9, color="#333333")
+    ax.set_title(col, loc="left", fontsize=11)
+    ax.set_xlim(0, 105)
+    ax.tick_params(length=0)
+    for side in ["top", "right", "bottom"]:
+        ax.spines[side].set_visible(False)
+    ax.set_xticks([])
+fig.suptitle("Model comparison (Speed, Temp_diff, Power, Torque_x_Wear, Type, Temp_age)",
+             x=0.01, ha="left", fontsize=13)
+plt.tight_layout()
+plt.show()
