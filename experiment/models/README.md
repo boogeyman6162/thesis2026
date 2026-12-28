@@ -29,3 +29,8 @@ Temp_age instead of Power (`results_gap_age_final.txt`): recall 81.80% / 82.34%,
 
 Type encoding without power (`type_encoding.py`, `results_type_encoding.txt`): 0/1/2 and 1/2/3 give identical results (82.22% recall); one-hot gives 81.62%. The 0.1 point to the 82.34% above comes only from the column order.
 The earlier 6 features without power fall to about 69-70% recall, because torque is then only present inside torque x wear.
+
+## Small easy matrix (`small_matrix.py`, `results_small_screen.txt`, `results_small_final.txt`) - recommended design
+Type, Speed, Gap (Process - Air), Power (Torque x Speed), Strain (Torque x Wear) with Extra Trees; Temp_age is not needed. Chosen among nine matrices on splits 131-133.
+Splits 121-125: recall 85.29%, accuracy 98.61%, 88.8 wrong alarms, 2.29 sensors; all five sensors always: 85.47%. Splits 141-145: 85.35%, 98.64%.
+Code: `master_code/COLAB_FINAL_5_features.txt`. Power and Strain repeat the formulas behind the synthetic failure labels, which must be disclosed.
