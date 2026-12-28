@@ -34,3 +34,6 @@ The earlier 6 features without power fall to about 69-70% recall, because torque
 Type, Speed, Gap (Process - Air), Power (Torque x Speed), Strain (Torque x Wear) with Extra Trees; Temp_age is not needed. Chosen among nine matrices on splits 131-133.
 Splits 121-125: recall 85.29%, accuracy 98.61%, 88.8 wrong alarms, 2.29 sensors; all five sensors always: 85.47%. Splits 141-145: 85.35%, 98.64%.
 Code: `master_code/COLAB_FINAL_5_features.txt`. Power and Strain repeat the formulas behind the synthetic failure labels, which must be disclosed.
+
+## Without history (`no_history.py`, `results_no_history_screen.txt`, splits 131-133 only)
+Step 1 sees only Type, Speed and Torque; everything that needs an unmeasured sensor is blank. At a 10% follow-up (2.3 sensors) the best recall is 48% (original columns), 58% (gap) and 54% (five features), against 75%, 81% and 86% with history on the same splits. Sending 30% to step 2 (2.9 sensors) gives at most 57%, 79% and 77%.
