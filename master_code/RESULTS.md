@@ -22,3 +22,10 @@ At 1% the order of 4 and 5 features changes with the version, so 4, 5 and 6 are 
 | All 5 every time | 84.86 | 98.58 | 0.94 | 75.96 | 282.6 | 89.6 | 5.00 |
 
 Speed and torque that were not measured are left missing (no old value), because they change from one inspection to the next.
+
+## Which Control first, with the final Extra Trees design (`COLAB_compare_controls.txt`, splits 121-125)
+| First | Recall | Accuracy | Average sensors |
+|---|---|---|---|
+| A (air, process, speed) | 70.03 | 98.16 | 3.19 |
+| **B (speed, torque)** | **85.53** | **98.67** | **2.29** |
+| C (torque, wear) | 79.82 | 98.45 | 2.29 |

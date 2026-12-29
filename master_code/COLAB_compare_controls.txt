@@ -1,0 +1,89 @@
+import numpy as np, pandas as pd
+from joblib import Parallel, delayed
+from sklearn.ensemble import ExtraTreesClassifier
+from sklearn.impute import SimpleImputer
+from sklearn.model_selection import StratifiedGroupKFold
+
+df1 = pd.read_csv("ai4i2020.csv")
+df2 = pd.read_csv("AI4I-PMDI.csv", parse_dates=["Date"], dayfirst=True)
+d = df1.merge(df2[["UDI", "Date", "System", "Diagnostic"]], on="UDI")
+d = d.sort_values(["System", "Date", "UDI"]).reset_index(drop=True)
+
+names = ["Type", "Speed", "Torque", "Wear", "Air", "Process"]
+values = d.iloc[:, [2, 5, 6, 7, 3, 4]].replace({"Type": {"L": "0", "M": "1", "H": "2"}}).astype(float).values
+group = d["System"].values
+number = d.groupby("System").cumcount().values
+minutes = d["Type"].map({"L": 2, "M": 3, "H": 5})
+counted = (minutes.groupby(d["System"]).cumsum() - minutes).values
+failure = d["Machine failure"].values
+not_normal = (d["Diagnostic"] != "No failure").astype(int).values
+known = (np.random.default_rng(1).random(len(d)) < 0.15) | (number == 0)
+old_row = pd.Series(range(len(d))).where(known).ffill().shift().where(number > 0, -1).astype(int).values
+
+def make_X(rows, last, sensors):
+    X = values[rows]
+    for i, name in enumerate(names):
+        if name == "Type" or name in sensors:
+            continue
+        if name == "Wear":
+            X[:, i] = counted[rows]
+        elif name in ["Air", "Process"]:
+            X[:, i] = np.where(last == -1, np.nan, values[last, i])
+        else:
+            X[:, i] = np.nan
+    return X
+
+def add_columns(X):
+    return np.column_stack([X, X[:, 5] - X[:, 4], X[:, 2] * X[:, 1], X[:, 2] * X[:, 3]])
+
+def fit(rows, sensors):
+    X = np.vstack([make_X(rows, old_row[rows], sensors), values[rows]])
+    imputer = SimpleImputer(strategy="median").fit(X)
+    model = ExtraTreesClassifier(150, min_samples_leaf=2, max_features=None, random_state=1)
+    model.fit(add_columns(imputer.transform(X)), np.tile(failure[rows], 2))
+    return lambda X: model.predict_proba(add_columns(imputer.transform(X)))[:, 1]
+
+def two_step(risk_of, rows, sensors, limit):
+    rows = np.sort(rows[number[rows] > 0])
+    last = rows - number[rows]
+    risk = risk_of(make_X(rows, last, sensors))
+    full_risk = risk_of(values[rows])
+    used = np.full(len(rows), len(sensors))
+    for k in range(len(rows)):
+        if risk[k] > limit:
+            risk[k], used[k] = full_risk[k], 5
+            later = np.where((group[rows] == group[rows[k]]) & (rows > rows[k]))[0]
+            if len(later) > 0 and "Air" not in sensors:
+                last[later] = rows[k]
+                risk[later] = risk_of(make_X(rows[later], last[later], sensors))
+    return rows, risk, used
+
+def one_test(seed, fold, train, test, sensors):
+    parts = []
+    for a, b in StratifiedGroupKFold(4, shuffle=True, random_state=3000 + fold).split(train, not_normal[train], group[train]):
+        parts.append((fit(train[a], sensors), train[b]))
+    suspicion = np.quantile(np.concatenate([two_step(m, r, sensors, 2)[1] for m, r in parts]), 0.90)
+    normal = []
+    for m, r in parts:
+        rows, risk, used = two_step(m, r, sensors, suspicion)
+        normal.extend(risk[not_normal[rows] == 0])
+    alarm_limit = sorted(normal, reverse=True)[int(0.01 * len(normal))]
+    rows, risk, used = two_step(fit(train, sensors), test, sensors, suspicion)
+    alarm, bad = risk > alarm_limit, failure[rows] == 1
+    return [seed, (alarm & bad).sum(), bad.sum(), (alarm == bad).sum(), used.sum(), len(rows)]
+
+controls = {"A (Air, Process, Speed)": ["Air", "Process", "Speed"],
+            "B (Speed, Torque)": ["Speed", "Torque"],
+            "C (Torque, Wear)": ["Torque", "Wear"]}
+table = {}
+for name, sensors in controls.items():
+    jobs = []
+    for seed in [121, 122, 123, 124, 125]:
+        split = StratifiedGroupKFold(5, shuffle=True, random_state=seed).split(values, not_normal, group)
+        for fold, (train, test) in enumerate(split, 1):
+            jobs.append(delayed(one_test)(seed, fold, train, test, sensors))
+    r = pd.DataFrame(Parallel(n_jobs=-1)(jobs), columns=["seed", "caught", "failures", "correct", "used", "rows"]).groupby("seed").sum()
+    table[name] = {"Recall (%)": 100 * (r.caught / r.failures).mean(),
+                   "Accuracy (%)": 100 * (r.correct / r.rows).mean(),
+                   "Average sensors": (r.used / r.rows).mean()}
+pd.DataFrame(table).T.round(2)
