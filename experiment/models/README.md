@@ -76,3 +76,8 @@ All 333 failures of seed 121, each explained by a model that never saw its machi
 
 ## Limits per fold (`results_thresholds_per_fold.csv`, block 6B of `COLAB_3_pairs_9_models.ipynb`)
 Extra Trees, three pairs, splits 121-125: the suspicion limit averages 0.0469 (0.0378-0.0567) and the alarm limit 0.2504 (0.2289-0.2717) over the 25 outer folds. Applying them again gives the reported 85.53% recall and 2.29 sensors.
+
+## Final notebook (`master_code/COLAB_FINAL.ipynb`)
+Six columns, three internal calculations, nine models, then the result table, ROC and Precision-Recall curves, the confusion matrix, SHAP and LIME. The always-five-sensors comparison is left out; the scores are unchanged. Run from start to end in a fresh environment; the outputs are saved in the file.
+Pooled over the 25 tests, ROC AUC / average precision: Extra Trees 0.971 / 0.884, Random Forest 0.974 / 0.891, Ensemble 0.977 / 0.891, LightGBM 0.976 / 0.874, XGBoost 0.976 / 0.870. Extra Trees has the highest recall at the 1% alarm limit but not the highest AUC.
+LIME uses continuous columns and samples around the instance: mean local R2 0.42 on 40 unseen failures against 0.19 with the default setting, and 0.65 for UDI 8027.
