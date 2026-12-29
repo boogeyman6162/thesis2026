@@ -84,3 +84,5 @@ LIME uses continuous columns and samples around the instance: mean local R2 0.42
 
 ## Confidence checks for the final notebook (`confidence_checks.py`, `results_confidence_checks.txt`)
 Extra Trees, splits 121-125. Failures with a heat, power or overstrain cause: 279.6 of 281 caught; tool wear only: 5.2 of 43; no listed cause: 0 of 9. Recall in single tests ranges from 73% to 93% (about 67 failures per test). With shuffled labels recall falls to 0.9%, so the pipeline does not leak the answer. The published label formulas applied directly, with all five sensors and no learning, catch 281 of 333 with no wrong alarms; the model does not beat them in accuracy, which must be disclosed.
+
+The final notebook also explains one inspection (UDI 8027, overstrain) with a SHAP waterfall (block 22) and LIME's own view plus a png (block 23). The waterfall is drawn from the SHAP values directly, because `shap.plots.waterfall` turns the arrows of very small bars the wrong way.
