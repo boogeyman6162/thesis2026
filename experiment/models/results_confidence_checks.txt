@@ -1,0 +1,6 @@
+recall over 25 tests: mean 84.7 min 73.0 max 93.2 sd 5.1
+heat/power/overstrain total 281 caught 279.6
+only tool wear total 43 caught 5.2
+no listed cause total 9 caught 0.0
+rules: caught 281 of 333 wrong 0
+shuffled labels: caught 3 of 335 recall 0.9 alarms 87
