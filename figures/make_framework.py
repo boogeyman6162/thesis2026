@@ -1,7 +1,8 @@
 """Draws figures/framework.svg (framework of the 5-feature two-step design).
 With the argument two: figures/framework_two_temps.svg (air and process as separate columns)"""
 import os, sys
-TWO='two' in sys.argv[1:]
+FINAL='final' in sys.argv[1:]   # figures/framework_final.svg: separate temperatures, three calculations
+TWO=FINAL or 'two' in sys.argv[1:]
 from html import escape as X
 INK,MUT,LINE='#1b2733','#4a5a68','#5b6b79'; BLUE,BL='#1f5fa8','#e8f0fa'; GRN,GL='#23744a','#e6f4ec'; RED,RL='#b3372b','#fbeae8'; AMB,AL='#8a5a00','#fdf3dc'; GR='#f4f6f8'
 o=[]; W,H=1000,1544
@@ -31,7 +32,10 @@ else: box(55,599,350,94,'5 features',['Type, Speed, Torque, Wear,','Gap (process
 # the model: one pipeline, pair products are made inside it
 o.append(f'<rect x="55" y="727" width="350" height="212" rx="8" fill="#fff" stroke="{BLUE}" stroke-width="1.8"/>')
 o.append(f'<text x="230" y="754" class="b" fill="{INK}">Train one model</text>')
-if TWO:
+if FINAL:
+    box(65,768,330,80,'3 calculations inside the model',['Process − Air,  Torque × Speed,','Torque × Wear'],BLUE,BL)
+    box(75,872,310,58,'Extra Trees',['6 + 3 = 9 values, gives a risk score'],BLUE,BL); arr((230,848),(230,870))
+elif TWO:
     box(67,768,157,66,'15 products',['Torque × Wear, …'],BLUE,BL); box(236,768,157,66,'15 differences',['Process − Air, …'],BLUE,BL)
     box(75,862,310,62,'Extra Trees',['6 + 15 + 15 = 36 values → risk'],BLUE,BL); arr((145,834),(145,860)); arr((315,834),(315,860))
 else:
@@ -58,8 +62,8 @@ lab(715,1479,'Then repeat for the next inspection of the machine','middle',MUT)
 arr((405,1198),(445,1198),(445,746),(483,746),dash=True)
 # 4 evaluation
 panel(30,1284,400,230,'4. Evaluation',AMB,AL)
-box(55,1330,350,160,'Check every decision',['5 folds × 5 repeats = 25 tests','Recall, accuracy, precision, F1,','false alarms, average sensors used','Compare: all 5 sensors always,','AI4I 2020 paper (reference)'],AMB); arr((460,1410),(407,1410))
+box(55,1330,350,160,'Check every decision',['5 folds × 5 repeats = 25 tests','Recall, accuracy, precision, F1,','false alarms, average sensors used',*(['Compare 9 models, ROC and PR curves','Explain Extra Trees: SHAP and LIME'] if FINAL else ['Compare: all 5 sensors always,','AI4I 2020 paper (reference)'])],AMB); arr((460,1410),(407,1410))
 svg=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="{LINE}"/></marker></defs>
 <style>text{{font-family:"Liberation Sans",Arial,Helvetica,sans-serif}}.t{{font-size:28px;font-weight:700;text-anchor:middle;fill:{INK}}}.h{{font-size:21px;font-weight:700}}.b{{font-size:18px;font-weight:700;text-anchor:middle}}.s{{font-size:17px;text-anchor:middle;fill:{MUT}}}.l{{font-size:17px}}</style>
 <rect width="{W}" height="{H}" fill="#fff"/>'''+'\n'.join(o)+'</svg>'
-open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'framework_two_temps.svg' if TWO else 'framework.svg'),'w').write(svg)
+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'framework_final.svg' if FINAL else 'framework_two_temps.svg' if TWO else 'framework.svg'),'w').write(svg)
