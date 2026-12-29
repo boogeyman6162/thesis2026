@@ -73,3 +73,6 @@ Six columns in the matrix; every model computes Process - Air, Torque x Speed an
 
 ## SHAP and LIME for the final notebook (`explain_3_pairs.py`, `results_explain_3_pairs.txt`)
 All 333 failures of seed 121, each explained by a model that never saw its machine. SHAP on the six matrix columns follows the failure causes: heat = Air, Speed, Torque; power = Torque; overstrain = Torque, Wear; tool wear = Wear. Air and Process enter the model mainly through their difference, so their values must be read together. LIME's local fit is weak (mean R2 0.19) and its top column agrees with SHAP in 19 of 30 failures, so SHAP is the one to report.
+
+## Limits per fold (`results_thresholds_per_fold.csv`, block 6B of `COLAB_3_pairs_9_models.ipynb`)
+Extra Trees, three pairs, splits 121-125: the suspicion limit averages 0.0469 (0.0378-0.0567) and the alarm limit 0.2504 (0.2289-0.2717) over the 25 outer folds. Applying them again gives the reported 85.53% recall and 2.29 sensors.
