@@ -1,0 +1,27 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Proposed framework</title><style>
+*{box-sizing:border-box}body{margin:0;background:#fff;font-family:Arial,"Liberation Sans",sans-serif;color:#1c2733}
+#f{width:1100px;padding:24px}
+.s{display:grid;grid-template-columns:190px 1fr;border:2px solid var(--c);border-radius:10px;overflow:hidden}
+.h{background:var(--c);color:#fff;font-weight:bold;font-size:20px;padding:14px;display:flex;flex-direction:column;justify-content:center;line-height:1.25}
+.h small{font-size:15px;margin-bottom:4px}
+.b{background:var(--l);padding:16px;display:flex;align-items:stretch;gap:12px}
+.x{flex:1;background:#fff;border:1.5px solid var(--c);border-radius:7px;padding:11px 10px;text-align:center;font-size:15.5px;line-height:1.35;color:#46535f;display:flex;flex-direction:column;justify-content:center}
+.x b{color:#1c2733;font-size:17px;margin-bottom:3px}
+.a{align-self:center;font-size:15px;text-align:center;color:#46535f;flex:none}
+.a i{display:block;width:26px;height:14px;margin:3px auto 0;background:#5b6b7b;clip-path:polygon(0 38%,55% 38%,55% 0,100% 50%,55% 100%,55% 62%,0 62%)}
+.d{height:28px;width:18px;margin:2px auto;background:#5b6b7b;clip-path:polygon(40% 0,60% 0,60% 55%,100% 55%,50% 100%,0 55%,40% 55%)}
+.g{--c:#22794f;--l:#e9f5ee}.u{--c:#2360a8;--l:#e8f0fb}.o{--c:#8a5a00;--l:#fdf4e0}.p{--c:#5b4a9c;--l:#f0edfa}
+.col{flex-direction:column}.r{display:flex;gap:12px}
+</style></head><body><div id="f">
+<div class="s g"><div class="h"><small>Stage 1</small>Data</div><div class="b">
+<div class="x"><b>AI4I 2020</b>Type, 5 sensor values,<br>failure label</div><div class="x"><b>AI4I-PMDI</b>Machine ID, date,<br>diagnostic</div><div class="a"><i></i></div><div class="x"><b>Merged by UDI</b>10,000 inspections,<br>120 machines, 339 failures</div></div></div><div class="d"></div>
+<div class="s g"><div class="h"><small>Stage 2</small>Feature preparation</div><div class="b">
+<div class="x"><b>6 input features</b>Type, Speed, Torque,<br>Tool wear, Air, Process</div><div class="x"><b>2-sensor view</b>Speed, Torque measured;<br>wear counted; last known<br>temperatures</div><div class="x"><b>5-sensor view</b>all five sensors<br>measured now</div></div></div><div class="d"></div>
+<div class="s u"><div class="h"><small>Stage 3</small>Model training</div><div class="b">
+<div class="x"><b>Split by machine</b>5 folds, test machines<br>are never seen</div><div class="a"><i></i></div><div class="x"><b>Extra Trees</b>learns from both views, adds<br>Process − Air, Torque × Speed,<br>Torque × Wear</div><div class="a"><i></i></div><div class="x"><b>Two limits</b>suspicion and alarm, set on<br>training machines only</div></div></div><div class="d"></div>
+<div class="s o"><div class="h"><small>Stage 4 (core)</small>Two-step inspection</div><div class="b col">
+<div class="r"><div class="x"><b>Step 1: 2 sensors</b>Speed, Torque<br>→ risk score</div><div class="a">risk above<br>suspicion limit<i></i></div><div class="x"><b>Step 2: +3 sensors</b>Air, Process, Tool wear<br>→ new risk score</div><div class="a">risk above<br>alarm limit<i></i></div><div class="x"><b>Failure alarm</b></div></div>
+<div class="x"><span>Risk not above the limit at either step → <b>Normal</b></span><span>Temperatures measured in Step 2 are kept for the same machine's next inspections</span></div></div></div><div class="d"></div>
+<div class="s p"><div class="h"><small>Stage 5</small>Evaluation and explanation</div><div class="b">
+<div class="x"><b>Performance</b>recall, accuracy,<br>precision, F1,<br>false alarm rate,<br>ROC and PR curves</div><div class="x"><b>Sensor saving</b>average sensors used<br>per inspection</div><div class="x"><b>Comparison</b>8 other models and<br>the 2020 paper</div><div class="x"><b>Explanation</b>SHAP and LIME</div></div></div>
+</div></body></html>
