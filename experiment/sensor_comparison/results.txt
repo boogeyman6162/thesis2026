@@ -1,0 +1,14 @@
+Total row: 10000  Machine: 120
+              sensors  recall  accuracy  precision     f1  false_alarm  caught  wrong
+mode                                                                                 
+2 own model      2.00   53.03     97.55      67.29  59.31         0.90   176.6   86.0
+2 same model     2.00   78.92     98.36      74.21  76.49         0.96   262.8   91.4
+random           2.30   81.62     98.48      75.27  78.31         0.94   271.8   89.4
+two-step         2.29   85.53     98.67      77.42  81.26         0.87   284.8   83.2
+5 same model     5.00   85.71     98.68      77.50  81.39         0.87   285.4   83.0
+5 own model      5.00   85.11     98.67      77.67  81.20         0.86   283.4   81.8
+two-step minus 2 own model  : +32.49  95% [+20.00, +43.71]
+two-step minus 2 same model : +6.61  95% [+2.30, +12.21]
+two-step minus random       : +3.90  95% [+1.74, +6.43]
+two-step minus 5 same model : -0.18  95% [-0.62, +0.00]
+two-step minus 5 own model  : +0.42  95% [-0.38, +1.28]
