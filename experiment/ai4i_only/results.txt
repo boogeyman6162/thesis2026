@@ -1,0 +1,42 @@
+rows 10000 failures 339 tools 120 | counted wear = real wear: True
+
+MAIN: one 5-fold run, seed 42, all 10,000 rows tested once
+                         Recall  Accuracy  Precision     F1  False alarm  Avg measured   TP  FP  FN    TN
+model         mode                                                                                      
+Extra Trees   all 5      85.84     98.72      78.44  81.97         0.83          5.00  291  80  48  9581
+              only 2     82.60     98.58      77.13  79.77         0.86          2.04  280  83  59  9578
+              two-step   85.25     98.70      78.32  81.64         0.83          2.32  289  80  50  9581
+Random Forest all 5      85.84     98.67      77.39  81.40         0.88          5.00  291  85  48  9576
+              only 2     83.48     98.51      75.27  79.16         0.96          2.04  283  93  56  9568
+              two-step   84.96     98.64      77.21  80.90         0.88          2.31  288  85  51  9576
+
+Two-step, each fold
+                     Recall  Accuracy  Precision     F1  False alarm  Avg measured  TP  FP  FN    TN
+model         fold                                                                                 
+Extra Trees   1      85.07     98.35      71.25  77.55         1.19          2.32  57  23  10  1910
+              2      88.24     98.75      77.92  82.76         0.88          2.33  60  17   8  1915
+              3      82.35     98.90      84.85  83.58         0.52          2.31  56  10  12  1922
+              4      85.29     98.45      73.42  78.91         1.09          2.35  58  21  10  1911
+              5      85.29     99.05      86.57  85.93         0.47          2.30  58   9  10  1923
+Random Forest 1      86.57     98.55      74.36  80.00         1.03          2.30  58  20   9  1913
+              2      86.76     98.55      74.68  80.27         1.04          2.29  59  20   9  1912
+              3      80.88     98.90      85.94  83.33         0.47          2.32  55   9  13  1923
+              4      85.29     98.50      74.36  79.45         1.04          2.34  58  20  10  1912
+              5      85.29     98.70      78.38  81.69         0.83          2.29  58  16  10  1916
+
+Other shuffles, two-step
+                     Recall  Accuracy  Precision     F1  False alarm  Avg measured   TP  FP  FN    TN
+model         seed                                                                                  
+Extra Trees   42     85.25     98.70      78.32  81.64         0.83          2.32  289  80  50  9581
+              121    84.96     98.61      76.60  80.56         0.91          2.32  288  88  51  9573
+              122    82.89     98.53      75.95  79.27         0.92          2.32  281  89  58  9572
+Random Forest 42     84.96     98.64      77.21  80.90         0.88          2.31  288  85  51  9576
+              121    85.25     98.67      77.69  81.29         0.86          2.31  289  83  50  9578
+              122    84.66     98.69      78.42  81.42         0.82          2.31  287  79  52  9582
+
+Check: shuffled labels
+           Recall  Accuracy  Precision    F1  False alarm  Avg measured  TP  FP   FN    TN
+mode                                                                                     
+all 5       0.88     95.76       3.30  1.40         0.91          5.00   3  88  336  9573
+only 2      0.88     95.79       3.41  1.41         0.88          2.04   3  85  336  9576
+two-step    0.88     95.80       3.45  1.41         0.87          2.31   3  84  336  9577
