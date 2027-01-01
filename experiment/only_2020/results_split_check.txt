@@ -1,0 +1,35 @@
+Total row: 10000
+Total failure: 339
+Counted wear = real wear: 100.0 %
+split: tool | test sizes [2030, 2038, 1917, 2012, 2003] | tools 120
+RESULT: Two-step
+Recall (%)                : 86.08
+Accuracy (%)              : 98.68
+Precision (%)             : 77.53
+F1 Score (%)              : 81.58
+False Alarm (%)           : 0.88
+Average Measured Features : 2.29
+Failures caught           : 291.8 out of 339
+Wrong alarms              : 84.6
+Total row: 10000
+Total failure: 339
+Counted wear = real wear: 100.0 %
+split: block | test sizes [1997, 1948, 2055, 1940, 2060] | tools 120
+RESULT: Two-step
+Recall (%)                : 79.94
+Accuracy (%)              : 98.37
+Precision (%)             : 74.04
+F1 Score (%)              : 76.88
+False Alarm (%)           : 0.98
+Average Measured Features : 2.36
+Failures caught           : 271.0 out of 339
+Wrong alarms              : 95.0
+RESULT: All 5 features
+Recall (%)                : 80.24
+Accuracy (%)              : 98.40
+Precision (%)             : 74.52
+F1 Score (%)              : 77.27
+False Alarm (%)           : 0.96
+Average Measured Features : 5.00
+Failures caught           : 272.0 out of 339
+Wrong alarms              : 93.0

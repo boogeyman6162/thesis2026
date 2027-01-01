@@ -1,0 +1,9 @@
+Total row: 10000
+Total failure: 339
+Counted wear = real wear: 100.0 %
+tools: 120
+train 7970 test 2030 shared tools 0
+train 7962 test 2038 shared tools 0
+train 8083 test 1917 shared tools 0
+train 7988 test 2012 shared tools 0
+train 7997 test 2003 shared tools 0
