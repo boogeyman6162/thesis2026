@@ -1,0 +1,4 @@
+Total row: 10000
+Total machine: 120
+Total failure: 339
+Counted wear = measured wear: True
