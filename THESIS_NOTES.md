@@ -34,7 +34,22 @@
 - পরপর নম্বরের row একসাথে test-এ রাখলে recall প্রায় 80-তে নামে।
 - Data synthetic। ৩টা হিসাব failure formula-র সাথে মেলে। Recall 2020 paper-এর (86.73) চেয়ে কম। System আসলে tool-এর জীবনকাল।
 
+## স্যারের প্রশ্ন: Air, Process প্রতিবার মাপছ না কেন?
+- **এক লাইন:** তাপমাত্রা 90% কম মেপেও ৩৩৯টা failure-এ গড়ে মাত্র ১টা বেশি মিস হয়, তাই প্রতিবার মাপার দরকার পড়ে না।
+- ১০,০০০ inspection-এ তাপমাত্রা মাপা: সবসময় মাপলে ২০,০০০ বার, two-step-এ প্রায় ২,০০০ বার।
+- গড়ে ধরা পড়া failure: শুধু ২টা 280.8, two-step 290.2, সবসময় ৪টা 291.4।
+- কারণ: পরের inspection-এ গড় বদল Air 0.04 K, Process 0.06 K (correlation 0.999)। Speed 180 rpm, Torque 11 Nm (correlation প্রায় 0)। একই System-এর ভেতরে মাপা।
+- একদম বাদ দিই না কেন: heat failure ধরতে তাপমাত্রা লাগে।
+- লাভ কোথায়: হাতে মাপা বা battery-চালিত wireless sensor। Sensor সবসময় চালু থাকলে লাভ কম।
+- বলা যাবে না: "মাপতে বেশি সময় লাগে", "এত টাকা বাঁচে"। Dataset-এ এই তথ্য নেই।
+
+## Framework-এর box
+- Step 1: Measure Speed, Torque। Known: Type। Calculated: Tool wear। Carried forward: last measured Air, Process।
+- Step 2 (only if suspicious): Measure Air, Process। Wear এখানে মাপা হয় না, কিন্তু model দুই ধাপেই ব্যবহার করে।
+- শব্দ: "4-feature view", "remaining 2 features", "2.20 of 4"।
+
 ## বাকি
+- Framework-এর ছবিগুলো পুরনো, Step 2 থেকে Wear-এর মাপা বাদ দিতে হবে।
 - `Thesis_Two_Step_Inspection.pdf` ৪ feature-এর সিদ্ধান্তের আগে বানানো, তাই নতুন হিসাবে বদলাতে হবে।
 - PPT পুরনো design-এর।
 - স্যারের approval।
